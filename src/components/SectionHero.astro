@@ -1,13 +1,87 @@
 ---
 import c from "../content.json";
 ---
-<section class="hero" aria-roledescription="carousel" aria-label="Selected projects" data-hero>
-  <h1 class="sr">{c.hero.heading}</h1>
-  {c.hero.slides.map((s) => (<article class={`slide ${s.state}`} aria-roledescription="slide" aria-label={s.label}><img src={"/" + s.image} width="1536" height="1024" alt={s.alt} loading={s.loading}><div class="cap"><h2>{s.title}</h2><a class="btn" href="#projects">{c.hero.button} <span class="arr" aria-hidden="true">→</span></a></div></article>))}
-  <div class="bars" aria-hidden="true" data-bars>{c.hero.slides.map((s) => (<i></i>))}</div>
-  <div class="hero-ctl">
-    <p class="count" aria-live="polite"><b data-cur>01</b> / {c.hero.count_total}</p>
-    <button type="button" aria-label="Previous project" data-prev><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7" /></svg></button>
-    <button type="button" aria-label="Next project" data-next><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7" /></svg></button>
+<section class="hero hero-video" data-hero>
+  <video class="hero-bg" muted loop playsinline preload="auto" poster="/img/portada.jpg" aria-hidden="true" data-hero-video>
+    <source src="/video/portada.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="cap">
+    <h1>{c.hero.heading}</h1>
+    <button type="button" class="btn" data-video-open>
+      {c.hero.button}
+      <svg class="arr" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z" /></svg>
+    </button>
   </div>
+
+  <button type="button" class="hero-play" aria-label="Pausar video" data-hero-toggle>
+    <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5v14M15 5v14" /></svg>
+    <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg>
+  </button>
 </section>
+
+<dialog class="video-modal" aria-label="Video completo del Parque El Limo" data-video-modal>
+  <button type="button" class="video-close" aria-label="Cerrar video" data-video-close>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <video controls playsinline preload="none" poster="/img/portada.jpg" data-video-full>
+    <source src="/video/completo.mp4?v=2" type="video/mp4" />
+  </video>
+</dialog>
+
+<script>
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Video de fondo y su botón de pausa
+  const video = document.querySelector("[data-hero-video]");
+  const toggle = document.querySelector("[data-hero-toggle]");
+
+  if (video instanceof HTMLVideoElement && toggle) {
+    const setState = (paused: boolean) => {
+      toggle.classList.toggle("paused", paused);
+      toggle.setAttribute("aria-label", paused ? "Reproducir video" : "Pausar video");
+    };
+
+    video.addEventListener("play", () => setState(false));
+    video.addEventListener("pause", () => setState(true));
+    toggle.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+
+    if (still) setState(true);
+    else video.play().catch(() => setState(true));
+  }
+
+  // Ventana con el video completo
+  const modal = document.querySelector("[data-video-modal]");
+  const full = document.querySelector("[data-video-full]");
+  const openBtn = document.querySelector("[data-video-open]");
+  const closeBtn = document.querySelector("[data-video-close]");
+
+  if (modal instanceof HTMLDialogElement && full instanceof HTMLVideoElement && openBtn) {
+    let resumeBg = false;
+
+    openBtn.addEventListener("click", () => {
+      // Pausa el video de fondo mientras se ve el completo
+      resumeBg = video instanceof HTMLVideoElement && !video.paused;
+      if (video instanceof HTMLVideoElement) video.pause();
+      modal.showModal();
+      full.play().catch(() => {});
+    });
+
+    closeBtn?.addEventListener("click", () => modal.close());
+
+    // Clic fuera del video = cerrar
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Al cerrar (X, Esc o clic fuera): pausa el completo y reanuda el fondo
+    modal.addEventListener("close", () => {
+      full.pause();
+      if (resumeBg && video instanceof HTMLVideoElement) video.play().catch(() => {});
+    });
+  }
+</script>
