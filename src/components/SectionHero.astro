@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 ---
 <section class="hero hero-video" data-hero>
   <video class="hero-bg" muted loop playsinline preload="auto" poster="/img/portada.jpg" aria-hidden="true" data-hero-video>
@@ -15,14 +16,14 @@ import c from "../content.json";
     </button>
   </div>
 
-  <button type="button" class="hero-play" aria-label="Pausar video" data-hero-toggle>
+  <button type="button" class="hero-play" aria-label={c.hero.pause} data-pause={c.hero.pause} data-play={c.hero.play} data-hero-toggle>
     <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5v14M15 5v14" /></svg>
     <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg>
   </button>
 </section>
 
-<dialog class="video-modal" aria-label="Video completo del Parque El Limo" data-video-modal>
-  <button type="button" class="video-close" aria-label="Cerrar video" data-video-close>
+<dialog class="video-modal" aria-label={c.hero.modal} data-video-modal>
+  <button type="button" class="video-close" aria-label={c.hero.close} data-video-close>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
   <video controls playsinline preload="none" poster="/img/portada.jpg" data-video-full>
@@ -40,7 +41,7 @@ import c from "../content.json";
   if (video instanceof HTMLVideoElement && toggle) {
     const setState = (paused: boolean) => {
       toggle.classList.toggle("paused", paused);
-      toggle.setAttribute("aria-label", paused ? "Reproducir video" : "Pausar video");
+      toggle.setAttribute("aria-label", paused ? toggle.dataset.play : toggle.dataset.pause);
     };
 
     video.addEventListener("play", () => setState(false));

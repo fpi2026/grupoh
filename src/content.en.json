@@ -1,0 +1,253 @@
+{
+  "site": {
+    "name": "El Limo",
+    "lang": "en",
+    "title": "Cabañas Alpinas El Limo — Mountain lodging in Metapán",
+    "description": "Cabins in the mountains of Metapán, El Salvador, within the Trifinio Fraternidad Biosphere Reserve. Lodging, rural gastronomy, El Limo Geotourism Park and sustainable tourism."
+  },
+  "form": {
+    "access_key": "fk_your_access_key"
+  },
+  "header": {
+    "lang_label": "ES",
+    "nav_left": [
+      {
+        "label": "About us",
+        "href": "#about"
+      },
+      {
+        "label": "Lodging",
+        "href": "#projects"
+      }
+    ],
+    "nav_right": [
+      {
+        "label": "Experiences",
+        "href": "#services"
+      },
+      {
+        "label": "Air quality",
+        "href": "#air"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "lang_href": "/",
+    "lang_title": "Ver este sitio en español",
+    "theme_dark": "Switch to dark mode",
+    "theme_light": "Switch to light mode",
+    "menu": "Menu"
+  },
+  "hero": {
+    "heading": "Cabañas Alpinas El Limo",
+    "button": "Watch the full video",
+    "pause": "Pause video",
+    "play": "Play video",
+    "modal": "Full video of El Limo Park",
+    "close": "Close video"
+  },
+  "projects": {
+    "heading": "Lodging",
+    "lead": "Wake up among the mountains, listening to the birds and breathing fresh air. Alpine cabins, double rooms with private bathroom and a family cabin, for couples, families and groups. Swipe to see them all.",
+    "items": [
+      {
+        "title": "Alpine Cabins · 5 guests",
+        "image": "img/cat-1.webp",
+        "alt": "Wooden alpine cabin surrounded by forest"
+      },
+      {
+        "title": "Double rooms · private bathroom",
+        "image": "img/cat-2.webp",
+        "alt": "Wooden lodge building among the trees"
+      },
+      {
+        "title": "Family Cabin · 10 beds",
+        "image": "img/cat-3.webp",
+        "alt": "Family on the lawn in front of the cabins"
+      }
+    ]
+  },
+  "about": {
+    "heading": "About us",
+    "title_html": "Rest in the mountains<br>and care for the forest",
+    "image": "img/founder.webp",
+    "alt": "Cabañas Alpinas El Limo in the forest of Metapán",
+    "body_html": "<p>We are a Salvadoran family business in the canton of El Limo, Metapán, within the Trifinio Fraternidad Biosphere Reserve. We offer lodging surrounded by vegetation, fresh air, tranquility and mountain scenery.</p><p>We offer more than a place to sleep: it is a chance to reconnect with nature and take part in a model of tourism that helps protect more than 100 manzanas of forest, water and biodiversity, and creates opportunities for rural families.</p><p>Our guests can complement their stay with a visit to El Limo Geotourism Park: waterfall, cloud forest and a museum of marine fossils from the Cretaceous.</p>",
+    "sign_name": "Cabañas Alpinas El Limo,",
+    "sign_role": "Family-run business · Metapán",
+    "button": "Get in touch"
+  },
+  "services": {
+    "heading": "Experiences",
+    "more": "See more",
+    "items": [
+      {
+        "title_html": "El Limo<br>Waterfall",
+        "topic": "Geotourism Park visit",
+        "image": "img/svc-1.webp",
+        "alt": "El Limo Waterfall among rocks and vegetation",
+        "delay": "0s"
+      },
+      {
+        "title_html": "Paleontological<br>museum",
+        "topic": "Geotourism Park visit",
+        "image": "img/svc-2.webp",
+        "alt": "Marine fossils at the El Limo Geological and Paleontological Museum",
+        "delay": ".08s"
+      },
+      {
+        "title_html": "From the farm<br>to your table",
+        "topic": "Gastronomy",
+        "image": "img/svc-3.webp",
+        "alt": "Traditional Salvadoran breakfast with local products",
+        "delay": ".16s"
+      },
+      {
+        "title_html": "Cloud<br>forest",
+        "topic": "Groups and educational visits",
+        "image": "img/svc-4.webp",
+        "alt": "Mountain landscape in Metapán",
+        "delay": ".24s"
+      }
+    ]
+  },
+  "stats": {
+    "label": "El Limo in numbers",
+    "items": [
+      {
+        "value": "100",
+        "label": "Manzanas of forest under conservation (or more)"
+      },
+      {
+        "value": "2",
+        "label": "Alpine cabins"
+      },
+      {
+        "value": "8",
+        "label": "Sustainable practices"
+      },
+      {
+        "value": "3",
+        "label": "Trifinio countries"
+      }
+    ]
+  },
+  "air": {
+    "kicker": "Science and environmental monitoring",
+    "heading": "Air quality",
+    "lead": "At Cabañas Alpinas El Limo we have an air quality monitoring station, developed in collaboration with the University of El Salvador (UES) and AireSV. It lets you check the Air Quality Index, PM2.5 and PM10 particles and CO₂, according to the available measurements.",
+    "quote": "At El Limo, nature is also studied in order to understand and protect it.",
+    "button": "View measurements on AireSV",
+    "link": "https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
+    "note": "Data can be checked in the AireSV app or on its website.",
+    "badge_value": "Open data",
+    "badge_label": "Check the measurements on AireSV",
+    "metrics": [
+      {
+        "name": "AQI",
+        "desc": "Air Quality Index"
+      },
+      {
+        "name": "PM2.5",
+        "desc": "Fine particles"
+      },
+      {
+        "name": "PM10",
+        "desc": "Coarse particles"
+      },
+      {
+        "name": "CO₂",
+        "desc": "Carbon dioxide"
+      }
+    ],
+    "partners": "Project in collaboration with the University of El Salvador (UES) and AireSV."
+  },
+  "contact": {
+    "heading": "Ready to rest in the mountains?",
+    "line_1": "Ready to rest",
+    "line_2": "in the mountains?",
+    "sub": "Write to us and we will reply with availability and directions. You can also message us on WhatsApp at +503 7568-3400.",
+    "subject": "New inquiry from the website",
+    "label_name": "Name",
+    "label_email": "Email *",
+    "label_phone": "Phone / WhatsApp *",
+    "label_message": "Comments (dates and number of guests)",
+    "topics_legend": "What would you like to ask about?",
+    "topics": [
+      {
+        "value": "Lodging",
+        "checked": true
+      },
+      {
+        "value": "Geotourism Park visit",
+        "checked": false
+      },
+      {
+        "value": "Gastronomy",
+        "checked": false
+      },
+      {
+        "value": "Groups and educational visits",
+        "checked": false
+      }
+    ],
+    "send": "Send",
+    "thanks_title": "Thank you,",
+    "thanks_text": "We will reply soon by email or WhatsApp.",
+    "again": "Send another message",
+    "sending": "Sending…",
+    "error": "Could not send. Please try again.",
+    "error_net": "Could not send. Check your connection and try again."
+  },
+  "footer": {
+    "about": "Mountain lodging in Metapán, within the Trifinio Fraternidad Biosphere Reserve. Sustainable rural tourism.",
+    "links_1": [
+      {
+        "label": "Home",
+        "href": "#top"
+      },
+      {
+        "label": "About us",
+        "href": "#about"
+      },
+      {
+        "label": "Lodging",
+        "href": "#projects"
+      },
+      {
+        "label": "Experiences",
+        "href": "#services"
+      }
+    ],
+    "links_2": [
+      {
+        "label": "El Limo Waterfall",
+        "href": "#services"
+      },
+      {
+        "label": "Gastronomy",
+        "href": "#services"
+      },
+      {
+        "label": "Air quality",
+        "href": "#air"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "hours": "Reservations via WhatsApp",
+    "phone": "+503 7568-3400",
+    "phone_href": "https://wa.me/50375683400",
+    "email": "geoparquelimo@gmail.com",
+    "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador"
+  },
+  "whatsapp": {
+    "number": "50375683400",
+    "message": "Hello, I would like information and availability at Cabañas Alpinas El Limo.",
+    "label": "Message us on WhatsApp"
+  }
+}

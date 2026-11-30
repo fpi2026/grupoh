@@ -94,7 +94,7 @@
     var say = function (text, bad) { status.textContent = text; status.classList.toggle("err", !!bad); };
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (button) button.disabled = true; if (label) label.textContent = "Sending…"; say("");
+      if (button) button.disabled = true; if (label) label.textContent = form.dataset.sending || "Sending…"; say("");
       var nameField = form.elements.namedItem("name");
       var first = ((nameField && nameField.value) || "").trim().split(/\s+/)[0];
       fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
@@ -106,10 +106,10 @@
             form.classList.add("is-sent");
             var thanks = $(".thanks", form); if (thanks) thanks.focus();
           } else {
-            say((result && result.message) || "Could not send. Please try again.", true);
+            say((result && result.message) || (form.dataset.error || "Could not send. Please try again."), true);
           }
         })
-        .catch(function () { say("Could not send. Check your connection and try again.", true); })
+        .catch(function () { say((form.dataset.errorNet || "Could not send. Check your connection and try again."), true); })
         .then(function () { if (button) button.disabled = false; if (label) label.textContent = sendText; });
     });
     var again = $("[data-again]", form);

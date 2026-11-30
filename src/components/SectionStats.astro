@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 ---
 <div class="nums-wrap">
   <div class="nums" aria-label={c.stats.label} data-in="up">

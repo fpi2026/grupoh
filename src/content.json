@@ -33,11 +33,20 @@
         "label": "Contacto",
         "href": "#contact"
       }
-    ]
+    ],
+    "lang_href": "/en/",
+    "lang_title": "View this site in English",
+    "theme_dark": "Activar modo oscuro",
+    "theme_light": "Activar modo claro",
+    "menu": "Menú"
   },
   "hero": {
     "heading": "Cabañas Alpinas El Limo",
-    "button": "Ver video completo"
+    "button": "Ver video completo",
+    "pause": "Pausar video",
+    "play": "Reproducir video",
+    "modal": "Video completo del Parque El Limo",
+    "close": "Cerrar video"
   },
   "projects": {
     "heading": "Hospedaje",
@@ -187,7 +196,10 @@
     "send": "Enviar",
     "thanks_title": "¡Gracias,",
     "thanks_text": "Te responderemos pronto por correo o WhatsApp.",
-    "again": "Enviar otro mensaje"
+    "again": "Enviar otro mensaje",
+    "sending": "Enviando…",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "error_net": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."
   },
   "footer": {
     "about": "Hospedaje en la montaña de Metapán, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad. Turismo rural sostenible.",

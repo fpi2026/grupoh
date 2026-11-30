@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 const w = c.whatsapp;
 const href = `https://wa.me/${w.number}?text=${encodeURIComponent(w.message)}`;
 ---
