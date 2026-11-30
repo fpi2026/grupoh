@@ -1,0 +1,70 @@
+---
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
+const s = c.sustain;
+const f = s.forest;
+---
+<section class="sus" id="sustain" aria-labelledby="sustain-h">
+  <div class="sus-top">
+    <div class="ph sus-img" data-in="right"><img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy"></div>
+    <div class="sus-txt" data-in="left">
+      <p class="caps sus-kicker">{s.kicker}</p>
+      <h2 class="h2 sus-title" id="sustain-h">{s.heading}</h2>
+      <p class="sus-lead">{s.lead}</p>
+      <ol class="sus-list">
+        {s.practices.map((p) => (
+          <li>
+            <b>{p.title}</b>
+            <span>{p.text}{p.link && <> <a href={s.air_href}>{s.air_link} →</a></>}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  <div class="sus-forest">
+    <div class="sus-ftxt" data-in="right">
+      <p class="caps sus-kicker">{f.kicker}</p>
+      <h3>{f.title}</h3>
+      <p>{f.text_1}</p>
+      <p>{f.text_2}</p>
+      <h4>{f.fauna_title}</h4>
+      <p>{f.fauna_text}</p>
+      <ul class="sus-badges">{f.badges.map((b) => (<li>{b}</li>))}</ul>
+    </div>
+    <div class="ph sus-fimg" data-in="left"><img src={"/" + f.image} width="800" height="1000" alt={f.alt} loading="lazy"></div>
+  </div>
+</section>
+
+<style is:global>
+  /* Sostenibilidad: foto + lista de prácticas, y bloque de conservación */
+  .sus-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 70px; align-items: start; padding: 0 calc(var(--pad) + 80px); }
+  .sus-img { aspect-ratio: 4 / 5; position: sticky; top: calc(var(--head) + 24px); }
+  .sus-kicker { color: var(--detail); }
+  .sus-title { margin-top: 10px; text-align: left; }
+  .sus-lead { max-width: 52ch; margin-top: 20px; color: var(--ink); }
+  .sus-list { list-style: none; counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; margin-top: 38px; }
+  .sus-list li { counter-increment: p; padding-top: 16px; border-top: 1px solid var(--line); }
+  .sus-list b { display: block; font: 400 21px/1.2 var(--display); color: var(--accent); }
+  .sus-list b::before { content: counter(p, decimal-leading-zero) "  "; font: 700 12px/1 var(--sans); letter-spacing: .14em; color: var(--water); }
+  .sus-list span { display: block; margin-top: 8px; font-size: 15px; color: var(--dim); }
+  .sus-list a { color: var(--water); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .sus-forest { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 70px; align-items: center; margin-top: 110px; padding: 0 calc(var(--pad) + 80px); }
+  .sus-fimg { aspect-ratio: 4 / 5; }
+  .sus-ftxt h3 { margin-top: 10px; font: 400 40px/1.15 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
+  .sus-ftxt p { max-width: 52ch; margin-top: 18px; color: var(--ink); }
+  .sus-ftxt h4 { margin-top: 34px; font: 400 24px/1.2 var(--display); color: var(--accent); }
+  .sus-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .sus-badges li { padding: 8px 16px; border: 1px solid var(--detail); border-radius: 999px; font-size: 13px; color: var(--dim); }
+  @media (max-width: 1100px) {
+    .sus-top, .sus-forest { padding: 0 var(--pad); gap: 44px; }
+  }
+  @media (max-width: 860px) {
+    .sus-top, .sus-forest { grid-template-columns: 1fr; }
+    .sus-img { position: static; }
+    .sus-list { grid-template-columns: 1fr; }
+    .sus-forest { margin-top: 70px; }
+    .sus-forest .sus-fimg { order: -1; }
+    .sus-ftxt h3 { font-size: 32px; }
+  }
+</style>

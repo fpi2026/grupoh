@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 const a = c.air;
 ---
 <section class="air" id="air" aria-labelledby="air-title">

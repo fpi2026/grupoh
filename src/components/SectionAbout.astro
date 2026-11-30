@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 ---
 <section id="about" aria-labelledby="about-h">
   <h2 class="h2" id="about-h" data-in="down">{c.about.heading}</h2>

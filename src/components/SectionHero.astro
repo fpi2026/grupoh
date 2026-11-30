@@ -1,5 +1,6 @@
 ---
-import c from "../content.json";
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
 ---
 <section class="hero hero-video" data-hero>
   <video class="hero-bg" muted loop playsinline preload="auto" poster="/img/portada.jpg" aria-hidden="true" data-hero-video>
@@ -15,14 +16,14 @@ import c from "../content.json";
     </button>
   </div>
 
-  <button type="button" class="hero-play" aria-label="Pausar video" data-hero-toggle>
+  <button type="button" class="hero-play" aria-label={c.hero.pause} data-pause={c.hero.pause} data-play={c.hero.play} data-hero-toggle>
     <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5v14M15 5v14" /></svg>
     <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg>
   </button>
 </section>
 
-<dialog class="video-modal" aria-label="Video completo del Parque El Limo" data-video-modal>
-  <button type="button" class="video-close" aria-label="Cerrar video" data-video-close>
+<dialog class="video-modal" aria-label={c.hero.modal} data-video-modal>
+  <button type="button" class="video-close" aria-label={c.hero.close} data-video-close>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
   <video controls playsinline preload="none" poster="/img/portada.jpg" data-video-full>
@@ -40,7 +41,7 @@ import c from "../content.json";
   if (video instanceof HTMLVideoElement && toggle) {
     const setState = (paused: boolean) => {
       toggle.classList.toggle("paused", paused);
-      toggle.setAttribute("aria-label", paused ? "Reproducir video" : "Pausar video");
+      toggle.setAttribute("aria-label", paused ? toggle.dataset.play : toggle.dataset.pause);
     };
 
     video.addEventListener("play", () => setState(false));
@@ -97,7 +98,7 @@ import c from "../content.json";
   .anim .hero-video .cap h1, .anim .hero-video .cap .btn { animation: hero-up 1.1s var(--ease) both; }
   .anim .hero-video .cap .btn { animation-delay: .35s; }
   @keyframes hero-up { from { opacity: 0; transform: translateY(24px); } }
-  .hero-play { position: absolute; z-index: 3; right: var(--pad); bottom: 34px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: border-color .3s, color .3s; }
+  .hero-play { position: absolute; z-index: 3; right: var(--pad); bottom: 96px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: border-color .3s, color .3s; }
   .hero-play:hover { border-color: var(--highlight); color: var(--highlight); }
   .hero-play .i-play, .hero-play.paused .i-pause { display: none; }
   .hero-play.paused .i-play { display: block; }
@@ -108,7 +109,7 @@ import c from "../content.json";
     .hero-video .hero-shade { background: linear-gradient(0deg, rgba(0, 0, 0, .75), rgba(0, 0, 0, .1) 55%, rgba(0, 0, 0, .35)); }
     .hero-video .cap h1 { font-size: clamp(24px, 6.5vw, 40px); letter-spacing: .02em; }
     .hero-video .cap .btn { margin-top: 14px; padding: 11px 16px; font-size: 11px; }
-    .hero-play { bottom: 32px; width: 40px; height: 40px; }
+    .hero-play { bottom: 88px; width: 40px; height: 40px; }
   }
 
   /* Celular acostado */
