@@ -18,6 +18,10 @@
       {
         "label": "Hospedaje",
         "href": "#projects"
+      },
+      {
+        "label": "Sostenibilidad",
+        "href": "#sustain"
       }
     ],
     "nav_right": [
@@ -231,6 +235,10 @@
         "href": "#services"
       },
       {
+        "label": "Cómo llegar",
+        "href": "#location"
+      },
+      {
         "label": "Calidad del aire",
         "href": "#air"
       },
@@ -249,5 +257,123 @@
     "number": "50375683400",
     "message": "Hola, quisiera información y disponibilidad en Cabañas Alpinas El Limo.",
     "label": "Escríbenos por WhatsApp"
+  },
+  "special": {
+    "kicker": "Opcionales",
+    "heading": "Servicios especiales",
+    "lead": "Actividades para quienes quieren reconectar con la naturaleza de otra forma. Están sujetas a las condiciones del clima, la disponibilidad de guías y la reservación previa.",
+    "ask": "Preguntar por esta actividad",
+    "topic": "Visita al Parque Geoturístico",
+    "items": [
+      {
+        "tag": "Opcional · 2 días",
+        "title": "Caminata al bosque nebuloso",
+        "image": "img/caminata.webp",
+        "alt": "Grupo caminando por un sendero bajo los árboles",
+        "text": "Una actividad de dos días con un ascenso de unas 7 horas. Explora un ecosistema envuelto en niebla, hogar de flora y fauna endémica, y descubre la biodiversidad del corredor biológico que conecta Guatemala, Honduras y El Salvador, dentro de la Reserva de la Biosfera Trifinio Fraternidad.",
+        "facts": [
+          "Duración: 2 días",
+          "Ascenso: unas 7 horas"
+        ]
+      },
+      {
+        "tag": "Opcional · Aventura",
+        "title": "Rapel en cascada",
+        "image": "img/rapel.webp",
+        "video": "video/rapel.mp4",
+        "alt": "Persona descendiendo en rapel por una cascada",
+        "text": "Desciende por las imponentes paredes de roca de la cascada, sintiendo la adrenalina mientras te acercas al agua.",
+        "facts": [
+          "Pregunta por requisitos y disponibilidad"
+        ]
+      }
+    ]
+  },
+  "sustain": {
+    "kicker": "Turismo regenerativo",
+    "heading": "Sostenibilidad",
+    "image": "img/sustain.webp",
+    "alt": "Instalación de paneles solares en el techo de una cabaña",
+    "lead": "Dormir en la montaña también es cuidar el bosque. Estas son las acciones con las que lo demostramos.",
+    "air_link": "Ver mediciones",
+    "air_href": "#air",
+    "practices": [
+      {
+        "title": "Energía solar",
+        "text": "Paneles fotovoltaicos, con apoyo del programa DINÁMICA II, para depender menos de fuentes convencionales."
+      },
+      {
+        "title": "Tratamiento de aguas",
+        "text": "Fosa séptica biológica (sistema nanobiótico) que trata las aguas del hospedaje y reduce riesgos de contaminación."
+      },
+      {
+        "title": "Calidad del aire",
+        "text": "Estación de monitoreo desarrollada con la UES y AireSV.",
+        "link": true
+      },
+      {
+        "title": "Compostaje",
+        "text": "Convertimos residuos orgánicos en abono y recuperamos nutrientes para el suelo."
+      },
+      {
+        "title": "Separación y reciclaje",
+        "text": "Clasificamos los residuos desde su origen y aprovechamos materiales reutilizables."
+      },
+      {
+        "title": "Reutilización y madera",
+        "text": "Upcycling y uso responsable de madera de árboles caídos en instalaciones y elementos."
+      },
+      {
+        "title": "Huerta y producción local",
+        "text": "Alimentos de nuestra huerta y actividades agropecuarias, conectados con la economía rural."
+      },
+      {
+        "title": "Ventilación eólica",
+        "text": "Extractores eólicos que ventilan la cocina aprovechando el viento."
+      }
+    ],
+    "forest": {
+      "image": "img/fauna.webp",
+      "alt": "Escarabajo dorado sobre una mano",
+      "kicker": "Conservación",
+      "title": "Un bosque que cuidamos",
+      "text_1": "Contribuimos a conservar más de 100 manzanas de territorio natural vinculadas al proyecto familiar El Limo: ecosistemas de montaña, vegetación nativa, fuentes de agua y espacios importantes para la fauna silvestre.",
+      "text_2": "Proteger el bosque favorece la infiltración del agua, evita la erosión del suelo y mantiene el hábitat de aves, mamíferos e insectos.",
+      "fauna_title": "Protección de la fauna silvestre",
+      "fauna_text": "Participamos en la Mesa de Protección de Felinos. Protegemos su hábitat y promovemos la convivencia responsable con la vida silvestre; no prometemos avistamientos durante las visitas.",
+      "badges": [
+        "Sello Ambiental · NTS 13.11.14:25",
+        "Registro Nacional de Turismo · en proceso de inscripción"
+      ]
+    }
+  },
+  "location": {
+    "kicker": "Ubicación",
+    "heading": "Cómo llegar",
+    "lead": "Estamos en el cantón El Limo, distrito de Metapán, Santa Ana Norte, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad.",
+    "cards": [
+      {
+        "title": "Dirección",
+        "text": "Cantón El Limo, Metapán, Santa Ana Norte, El Salvador."
+      },
+      {
+        "title": "Desde San Salvador",
+        "text": "Aproximadamente 3 horas y media, según la ruta y el estado del camino."
+      },
+      {
+        "title": "Tipo de acceso",
+        "text": "La Cabaña Alpina Amaris tiene acceso para vehículos tipo sedán y microbús. Algunas experiencias del Parque Geoturístico requieren transporte 4x4 o caminar el último tramo."
+      },
+      {
+        "title": "Indicaciones personalizadas",
+        "text": "Al reservar te enviamos las instrucciones según la unidad de alojamiento que elijas."
+      }
+    ],
+    "map_embed": "https://www.google.com/maps?q=Caba%C3%B1as+Alpinas+El+Limo,+Metap%C3%A1n,+El+Salvador&output=embed",
+    "map_link": "https://www.google.com/maps/search/?api=1&query=Caba%C3%B1as+Alpinas+El+Limo+Metap%C3%A1n+El+Salvador",
+    "map_button": "Abrir en Google Maps",
+    "map_title": "Mapa de Cabañas Alpinas El Limo",
+    "wa_button": "Pedir indicaciones por WhatsApp",
+    "wa_message": "Hola, quisiera indicaciones para llegar a Cabañas Alpinas El Limo."
   }
 }

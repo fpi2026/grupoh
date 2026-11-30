@@ -1,0 +1,45 @@
+---
+import { getContent } from "../i18n";
+const c = getContent(Astro.url.pathname);
+const l = c.location;
+const wa = `https://wa.me/${c.whatsapp.number}?text=${encodeURIComponent(l.wa_message)}`;
+---
+<section class="loc" id="location" aria-labelledby="location-h">
+  <p class="caps loc-kicker" data-in="down">{l.kicker}</p>
+  <h2 class="h2" id="location-h" data-in="down">{l.heading}</h2>
+  <p class="lead" data-in="up">{l.lead}</p>
+  <div class="loc-grid">
+    <div class="loc-info" data-in="right">
+      <ul class="loc-cards">
+        {l.cards.map((k) => (<li><b>{k.title}</b><span>{k.text}</span></li>))}
+      </ul>
+      <div class="loc-btns">
+        <a class="btn" href={wa} target="_blank" rel="noopener noreferrer">{l.wa_button} <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="loc-link" href={l.map_link} target="_blank" rel="noopener noreferrer">{l.map_button} ↗</a>
+      </div>
+    </div>
+    <div class="loc-map" data-in="left">
+      <iframe src={l.map_embed} title={l.map_title} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Ubicación: datos para llegar y mapa */
+  .loc-kicker { text-align: center; color: var(--detail); margin-bottom: 8px; }
+  .loc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 60px; align-items: stretch; margin-top: 56px; padding: 0 calc(var(--pad) + 80px); }
+  .loc-cards { list-style: none; display: grid; gap: 0; }
+  .loc-cards li { padding: 20px 0; border-top: 1px solid var(--line); }
+  .loc-cards li:last-child { border-bottom: 1px solid var(--line); }
+  .loc-cards b { display: block; font: 400 22px/1.2 var(--display); color: var(--accent); }
+  .loc-cards span { display: block; margin-top: 8px; color: var(--ink); }
+  .loc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 30px; }
+  .loc-link { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--water); text-decoration: underline; text-underline-offset: 4px; }
+  .loc-map { min-height: 420px; border: 1px solid var(--line); background: var(--surface); }
+  .loc-map iframe { display: block; width: 100%; height: 100%; min-height: 420px; border: 0; }
+  @media (max-width: 1100px) { .loc-grid { padding: 0 var(--pad); gap: 40px; } }
+  @media (max-width: 860px) {
+    .loc-grid { grid-template-columns: 1fr; }
+    .loc-map, .loc-map iframe { min-height: 320px; }
+  }
+</style>

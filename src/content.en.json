@@ -18,6 +18,10 @@
       {
         "label": "Lodging",
         "href": "#projects"
+      },
+      {
+        "label": "Sustainability",
+        "href": "#sustain"
       }
     ],
     "nav_right": [
@@ -231,6 +235,10 @@
         "href": "#services"
       },
       {
+        "label": "How to get here",
+        "href": "#location"
+      },
+      {
         "label": "Air quality",
         "href": "#air"
       },
@@ -249,5 +257,123 @@
     "number": "50375683400",
     "message": "Hello, I would like information and availability at Cabañas Alpinas El Limo.",
     "label": "Message us on WhatsApp"
+  },
+  "special": {
+    "kicker": "Optional",
+    "heading": "Special services",
+    "lead": "Activities for those who want to reconnect with nature in a different way. They depend on the weather, guide availability and prior booking.",
+    "ask": "Ask about this activity",
+    "topic": "Geotourism Park visit",
+    "items": [
+      {
+        "tag": "Optional · 2 days",
+        "title": "Cloud forest hike",
+        "image": "img/caminata.webp",
+        "alt": "Group walking along a trail under the trees",
+        "text": "A two-day activity with an ascent of about 7 hours. Explore an ecosystem wrapped in mist, home to endemic flora and fauna, and discover the biodiversity of the biological corridor that links Guatemala, Honduras and El Salvador, within the Trifinio Fraternidad Biosphere Reserve.",
+        "facts": [
+          "Duration: 2 days",
+          "Ascent: about 7 hours"
+        ]
+      },
+      {
+        "tag": "Optional · Adventure",
+        "title": "Waterfall rappelling",
+        "image": "img/rapel.webp",
+        "video": "video/rapel.mp4",
+        "alt": "Person rappelling down a waterfall",
+        "text": "Descend the impressive rock walls of the waterfall, feeling the adrenaline as you get closer to the water.",
+        "facts": [
+          "Ask about requirements and availability"
+        ]
+      }
+    ]
+  },
+  "sustain": {
+    "kicker": "Regenerative tourism",
+    "heading": "Sustainability",
+    "image": "img/sustain.webp",
+    "alt": "Solar panels being installed on a cabin roof",
+    "lead": "Sleeping in the mountains also means caring for the forest. These are the actions that show it.",
+    "air_link": "View measurements",
+    "air_href": "#air",
+    "practices": [
+      {
+        "title": "Solar energy",
+        "text": "Photovoltaic panels, supported by the DINÁMICA II program, to rely less on conventional sources."
+      },
+      {
+        "title": "Wastewater treatment",
+        "text": "A biological septic tank (nanobiotic system) that treats the lodging's wastewater and lowers contamination risks."
+      },
+      {
+        "title": "Air quality",
+        "text": "A monitoring station developed with UES and AireSV.",
+        "link": true
+      },
+      {
+        "title": "Composting",
+        "text": "We turn organic waste into compost and recover nutrients for the soil."
+      },
+      {
+        "title": "Sorting and recycling",
+        "text": "We sort waste at the source and reuse materials wherever possible."
+      },
+      {
+        "title": "Reuse and timber",
+        "text": "Upcycling and responsible use of wood from fallen trees for facilities and fixtures."
+      },
+      {
+        "title": "Garden and local produce",
+        "text": "Food from our garden and farm activities, tied to the rural economy."
+      },
+      {
+        "title": "Wind ventilation",
+        "text": "Wind-driven extractors that ventilate the kitchen using the breeze."
+      }
+    ],
+    "forest": {
+      "image": "img/fauna.webp",
+      "alt": "Golden beetle on a hand",
+      "kicker": "Conservation",
+      "title": "A forest we look after",
+      "text_1": "We help conserve more than 100 manzanas of natural land linked to the El Limo family project: mountain ecosystems, native vegetation, water sources and areas that matter for wildlife.",
+      "text_2": "Protecting the forest helps water soak into the ground, prevents soil erosion and keeps habitat for birds, mammals and insects.",
+      "fauna_title": "Wildlife protection",
+      "fauna_text": "We take part in the Wild Cat Protection Table (Mesa de Protección de Felinos). We protect their habitat and promote responsible coexistence with wildlife; we do not promise sightings during visits.",
+      "badges": [
+        "Environmental Seal · NTS 13.11.14:25",
+        "National Tourism Registry · registration in progress"
+      ]
+    }
+  },
+  "location": {
+    "kicker": "Location",
+    "heading": "How to get here",
+    "lead": "We are in the canton of El Limo, district of Metapán, Santa Ana Norte, within the Trifinio Fraternidad Biosphere Reserve.",
+    "cards": [
+      {
+        "title": "Address",
+        "text": "Cantón El Limo, Metapán, Santa Ana Norte, El Salvador."
+      },
+      {
+        "title": "From San Salvador",
+        "text": "About 3.5 hours, depending on the route and road conditions."
+      },
+      {
+        "title": "Type of access",
+        "text": "Cabaña Alpina Amaris can be reached by sedan and minibus. Some experiences at the Geotourism Park require a 4x4 or walking the last stretch."
+      },
+      {
+        "title": "Personalized directions",
+        "text": "When you book, we send you instructions for the unit you choose."
+      }
+    ],
+    "map_embed": "https://www.google.com/maps?q=Caba%C3%B1as+Alpinas+El+Limo,+Metap%C3%A1n,+El+Salvador&output=embed",
+    "map_link": "https://www.google.com/maps/search/?api=1&query=Caba%C3%B1as+Alpinas+El+Limo+Metap%C3%A1n+El+Salvador",
+    "map_button": "Open in Google Maps",
+    "map_title": "Map of Cabañas Alpinas El Limo",
+    "wa_button": "Ask for directions on WhatsApp",
+    "wa_message": "Hello, I would like directions to Cabañas Alpinas El Limo."
   }
 }
