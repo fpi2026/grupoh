@@ -1,43 +1,26 @@
 {
   "site": {
-    "name": "El Limo",
+    "name": "Cabañas Alpinas",
     "lang": "en",
     "title": "Cabañas Alpinas El Limo — Mountain lodging in Metapán",
     "description": "Cabins in the mountains of Metapán, El Salvador, within the Trifinio Fraternidad Biosphere Reserve. Lodging, rural gastronomy, El Limo Geotourism Park and sustainable tourism."
   },
-  "form": {
-    "access_key": "fk_your_access_key"
+"form": {
+    "access_key": "fk_ZbyBEasyYi9uKzvHsJaFGhMJ"
   },
   "header": {
     "lang_label": "ES",
-    "nav_left": [
-      {
-        "label": "About us",
-        "href": "#about"
-      },
-      {
-        "label": "Lodging",
-        "href": "#projects"
-      },
-      {
-        "label": "Sustainability",
-        "href": "#sustain"
-      }
+           "nav_left": [
+      { "label": "About us", "href": "#about" },
+      { "label": "Lodging", "href": "#projects" },
+      { "label": "Experiences", "href": "#services" }
     ],
     "nav_right": [
-      {
-        "label": "Experiences",
-        "href": "#services"
-      },
-      {
-        "label": "Air quality",
-        "href": "#air"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
-      }
+      { "label": "Sustainability", "href": "#sustain" },
+      { "label": "Air quality", "href": "#air" },
+      { "label": "Contact", "href": "#contact" }
     ],
+  
     "lang_href": "/",
     "lang_title": "Ver este sitio en español",
     "theme_dark": "Switch to dark mode",
@@ -177,7 +160,7 @@
     "label_name": "Name",
     "label_email": "Email *",
     "label_phone": "Phone / WhatsApp *",
-    "label_message": "Comments (dates and number of guests)",
+    "label_message": "Comments",
     "topics_legend": "What would you like to ask about?",
     "topics": [
       {
@@ -203,7 +186,38 @@
     "again": "Send another message",
     "sending": "Sending…",
     "error": "Could not send. Please try again.",
-    "error_net": "Could not send. Check your connection and try again."
+    "error_net": "Could not send. Check your connection and try again.",
+    "phone": "+503 7568-3400",
+    "phone_href": "tel:+50375683400",
+    "email": "geoparquelimo@gmail.com",
+    "address": "Cantón El Limo, Metapán, Santa Ana Norte, El Salvador",
+    "directions_href": "#location",
+    "socials": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/cascada.limo"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/geoparquelimo"
+      }
+    ],
+    "title": "Book your stay",
+    "intro": "Tell us your dates and how many people are coming. We will reply with availability and directions.",
+    "wa_label": "Message us on WhatsApp",
+    "wa_link": "https://wa.me/50375683400?text=Hi%2C%20I%27d%20like%20information%20about%20Caba%C3%B1as%20Alpinas%20El%20Limo",
+    "directions": "How to get here",
+    "social_title": "Follow us",
+    "label_arrival": "Check-in",
+    "label_departure": "Check-out",
+    "label_guests": "Guests",
+    "label_lodging": "Accommodation",
+    "lodging_options": [
+      "Alpine Cabins",
+      "Double room",
+      "Family Cabin",
+      "Not sure yet"
+    ]
   },
   "footer": {
     "about": "Mountain lodging in Metapán, within the Trifinio Fraternidad Biosphere Reserve. Sustainable rural tourism.",
@@ -251,7 +265,54 @@
     "phone": "+503 7568-3400",
     "phone_href": "https://wa.me/50375683400",
     "email": "geoparquelimo@gmail.com",
-    "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador"
+    "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador",
+    "brand_name": "Cabañas Alpinas El Limo",
+    "copyright_name": "Cabañas Alpinas El Limo",
+    "address": "Cantón El Limo, Metapán, El Salvador",
+    "socials": [
+      {
+        "name": "Facebook",
+        "href": "https://www.facebook.com/cascada.limo"
+      },
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/geoparquelimo"
+      },
+      {
+        "name": "WhatsApp",
+        "href": "https://wa.me/50375683400"
+      }
+    ],
+    "tagline": "Mountain lodging · Conservation · Rural gastronomy · Sustainable tourism",
+    "links_title": "Quick links",
+    "contact_title": "Contact",
+    "rights": "All rights reserved.",
+    "links": [
+      {
+        "label": "About us",
+        "href": "#about"
+      },
+      {
+        "label": "Lodging",
+        "href": "#projects"
+      },
+      {
+        "label": "Experiences",
+        "href": "#services"
+      },
+      {
+        "label": "Sustainability",
+        "href": "#sustain"
+      },
+      {
+        "label": "Air quality",
+        "href": "#air"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ]
   },
   "whatsapp": {
     "number": "50375683400",

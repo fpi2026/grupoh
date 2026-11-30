@@ -1,43 +1,98 @@
 ---
 import { getContent } from "../i18n";
 const c = getContent(Astro.url.pathname);
+const f = c.footer;
 ---
-<footer>
-  <div class="f-grid">
-    <div><a class="logo" href="#top">{c.site.name}</a><p class="f-about">{c.footer.about}</p></div>
-    <ul>{c.footer.links_1.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}</ul>
-    <ul>{c.footer.links_2.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}</ul>
-    <div class="f-contact">
-      <div class="social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" /></svg></a>
-        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><path d="M11 8.5c3-1 5.5.6 5 3.4-.5 2.6-3.6 3.4-4.6 1.6M11.5 9.5 9 21" /></svg></a>
-        <a href={c.footer.phone_href} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" /></svg></a>
-      </div>
-      <p>{c.footer.hours}</p>
-      <a class="tel" href={c.footer.phone_href}>{c.footer.phone}</a>
-      <a href={`mailto:${c.footer.email}`}>{c.footer.email}</a>
+<footer class="ft">
+  <div class="ft-grid">
+
+    <!-- Marca -->
+    <div class="ft-brand">
+      <a class="ft-logo" href="#top">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l-8 12h5l-6 9h18l-6-9h5z" /><path d="M16 25v4" /></svg>
+        <span>{f.brand_name}</span>
+      </a>
+      <p class="ft-tagline">{f.tagline}</p>
     </div>
+
+    <!-- Enlaces rápidos -->
+    <nav class="ft-col" aria-labelledby="ft-links-title">
+      <h3 class="ft-title" id="ft-links-title">{f.links_title}</h3>
+      <ul>
+        {f.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+      </ul>
+    </nav>
+
+    <!-- Contacto -->
+    <div class="ft-col">
+      <h3 class="ft-title">{f.contact_title}</h3>
+      <div class="ft-social">
+        {f.socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+            {s.name === "Facebook" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4.2V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V9c0-.6.4-1 1-1z" /></svg>
+            )}
+            {s.name === "Instagram" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none" /></svg>
+            )}
+            {s.name === "WhatsApp" && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1z" /><path d="M9 10h6M9 13.5h4" stroke-linecap="round" /></svg>
+            )}
+          </a>
+        ))}
+      </div>
+      <ul class="ft-contact">
+        <li><a href={f.phone_href} target="_blank" rel="noopener noreferrer">{f.phone}</a></li>
+        <li><a href={`mailto:${f.email}`}>{f.email}</a></li>
+        <li>{f.address}</li>
+      </ul>
+    </div>
+
   </div>
-  <div class="f-bottom"><p><span data-year>2026</span> {c.footer.copyright}</p><p>Template powered by <a href="https://formgong.com" rel="noopener">Formgong</a></p></div>
+
+  <div class="ft-bottom">
+    <p>© <span data-year>2026</span> {f.copyright_name}. {f.rights}</p>
+    <!-- CRÉDITO DE LA PLANTILLA: pega aquí, dentro de un <p class="ft-credit">…</p>,
+         la línea "Template powered by…" de tu SectionFooter.astro anterior -->
+  </div>
 </footer>
 
 <style is:global>
-  /* Pie de página */
-  footer { background: var(--bg-2); color: var(--foot-ink); padding: 64px var(--pad) 26px; }
-  .f-grid { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1fr; gap: 30px; }
-  footer .logo { font-size: 30px; }
-  .f-about { margin-top: 14px; max-width: 26ch; }
-  footer ul { list-style: none; }
-  footer li a { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; line-height: 2.4; transition: color .3s; }
-  footer a:hover { color: var(--highlight); }
-  .social { display: flex; gap: 14px; }
-  .social a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; }
-  .social svg { width: 16px; height: 16px; }
-  .f-contact p { margin-top: 14px; }
-  .f-contact .tel { display: block; margin-top: 18px; font-size: 18px; color: #fff; }
-  .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: 12px; color: rgba(245, 241, 232, .7); }
-  .f-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+  /* Pie de página: marca, enlaces rápidos y contacto */
+  .ft { background: var(--foot-bg); color: var(--foot-ink); padding: 72px var(--pad) 28px; }
+  .ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+  .ft a { transition: color .3s, border-color .3s; }
+  .ft a:hover { color: var(--highlight); }
+
+  /* Marca */
+  .ft-logo { display: inline-flex; align-items: center; gap: 14px; color: var(--highlight); }
+  .ft-logo svg { flex: none; width: 40px; height: 40px; }
+  .ft-logo span { max-width: 13ch; font: 400 26px/1.15 var(--display); letter-spacing: .02em; }
+  .ft-tagline { max-width: 34ch; margin-top: 18px; font-size: 14px; }
+
+  /* Columnas */
+  .ft-title { font: 700 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--highlight); }
+  .ft-col ul { list-style: none; margin-top: 20px; }
+  .ft-col li { font-size: 14px; line-height: 2.1; }
+  .ft-contact { margin-top: 16px; }
+
+  /* Íconos de redes */
+  .ft-social { display: flex; gap: 12px; margin-top: 20px; }
+  .ft-social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 50%; }
+  .ft-social a:hover { border-color: var(--highlight); }
+  .ft-social svg { width: 18px; height: 18px; }
+
+  /* Línea de abajo: derechos reservados al centro */
+  .ft-bottom { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .15); text-align: center; font-size: 13px; color: rgba(245, 241, 232, .7); }
+  .ft-bottom p + p { margin-top: 6px; }
+  .ft-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+  .ft-credit { font-size: 12px; }
+
   @media (max-width: 860px) {
-    .f-grid { grid-template-columns: 1fr 1fr; }
+    .ft-grid { grid-template-columns: 1fr 1fr; }
+    .ft-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .ft-grid { grid-template-columns: 1fr; }
   }
 </style>

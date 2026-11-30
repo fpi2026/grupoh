@@ -6,9 +6,19 @@ const c = getContent(Astro.url.pathname);
   <nav class="nav-l" aria-label={c.site.lang === "en" ? "Main, left" : "Principal, izquierda"}>{c.header.nav_left.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
   <a class="logo" href="#top" aria-label={`${c.site.name}, ${c.site.lang === "en" ? "home" : "inicio"}`}>{c.site.name}</a>
   <div class="right">
-    <nav class="nav-r" aria-label={c.site.lang === "en" ? "Main, right" : "Principal, derecha"}>{c.header.nav_right.map((l) => (<a href={l.href}>{l.label}</a>))}</nav>
+    <nav class="nav-r" aria-label={c.site.lang === "en" ? "Main, right" : "Principal, derecha"}>
+      {c.header.nav_right.map((l) => (<a href={l.href}>{l.label}</a>))}
+      <!-- Modo oscuro dentro del menú de hamburguesa (solo en celular y tablet) -->
+      <button class="theme-row" type="button" aria-label={c.header.theme_dark} data-label-dark={c.header.theme_dark} data-label-light={c.header.theme_light} data-theme-toggle>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        <span class="t-dark" aria-hidden="true">{c.header.theme_dark}</span>
+        <span class="t-light" aria-hidden="true">{c.header.theme_light}</span>
+      </button>
+    </nav>
     <div class="tools">
       <a class="lang" href={c.header.lang_href} hreflang={c.header.lang_label.toLowerCase()} title={c.header.lang_title} aria-label={c.header.lang_title}>{c.header.lang_label}</a>
+      <!-- Modo oscuro en la barra de arriba (solo en PC) -->
       <button class="theme" type="button" aria-label={c.header.theme_dark} data-label-dark={c.header.theme_dark} data-label-light={c.header.theme_light} data-theme-toggle>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
@@ -19,27 +29,41 @@ const c = getContent(Astro.url.pathname);
 </header>
 
 <script>
-  const btn = document.querySelector("[data-theme-toggle]");
+  // Hay dos botones de modo oscuro (arriba en PC y dentro de la hamburguesa); los dos hacen lo mismo
+  const buttons = document.querySelectorAll<HTMLElement>("[data-theme-toggle]");
   const root = document.documentElement;
 
-  const updateLabel = () => {
-    if (!btn) return;
-    btn.setAttribute("aria-label", root.dataset.theme === "dark" ? btn.dataset.labelLight : btn.dataset.labelDark);
+  const updateLabels = () => {
+    const dark = root.dataset.theme === "dark";
+    buttons.forEach((b) => {
+      b.setAttribute("aria-label", (dark ? b.dataset.labelLight : b.dataset.labelDark) ?? "");
+    });
   };
-  updateLabel();
+  updateLabels();
 
-  // Clic en el botón: cambia de modo y lo recuerda
-  btn?.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    updateLabel();
+    // Clic en cualquiera de los dos: cambia de modo y lo recuerda
+  const bar = document.querySelector("#top-bar");
+  const burger = document.querySelector("[data-burger]");
+
+  buttons.forEach((b) => {
+    b.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      updateLabels();
+
+      // Si se eligió desde la hamburguesa, cierra el menú
+      if (b.classList.contains("theme-row")) {
+        bar?.classList.remove("open");
+        burger?.setAttribute("aria-expanded", "false");
+      }
+    });
   });
 
   // Si la persona nunca eligió, sigue el modo de su sistema cuando este cambie
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
     try { if (localStorage.getItem("theme")) return; } catch (err) {}
     root.dataset.theme = e.matches ? "dark" : "light";
-    updateLabel();
+    updateLabels();
   });
 </script>
 
@@ -49,39 +73,60 @@ const c = getContent(Astro.url.pathname);
   header.solid { background: var(--header-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   header nav { display: flex; gap: 34px; }
   header nav a, .lang { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #fff; transition: color .3s; }
+  header nav a, .lang, header .logo { white-space: nowrap; }
   header nav a:hover { color: var(--highlight); }
   .nav-l { justify-content: flex-end; padding-right: 38px; }
   .nav-r { padding-left: 38px; }
   .right { display: flex; align-items: center; justify-content: space-between; }
-  .lang { justify-self: end; font-weight: 700; }
+  .lang { font-weight: 700; }
   .burger { display: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 
-  /* Botón de modo oscuro */
+  /* Botón redondo de modo oscuro (barra de arriba, en PC) */
   .tools { display: flex; align-items: center; gap: 18px; }
   .theme { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: border-color .3s, color .3s; }
   .theme:hover { border-color: var(--highlight); color: var(--highlight); }
   .theme svg { width: 17px; height: 17px; }
-  .theme .i-sun { display: none; }
+
+  /* Fila de modo oscuro (dentro de la hamburguesa): oculta en PC */
+  .theme-row { display: none; }
+
+  /* Íconos y textos según el modo: luna en claro, sol en oscuro */
+  .theme .i-sun, .theme-row .i-sun, .theme-row .t-light { display: none; }
   [data-theme="dark"] .theme .i-sun { display: block; }
   [data-theme="dark"] .theme .i-moon { display: none; }
+  [data-theme="dark"] .theme-row .i-sun, [data-theme="dark"] .theme-row .t-light { display: inline; }
+  [data-theme="dark"] .theme-row .i-moon, [data-theme="dark"] .theme-row .t-dark { display: none; }
 
-  @media (max-width: 1100px) {
-    header nav { gap: 22px; }
-    .nav-l { padding-right: 26px; }
-    .nav-r { padding-left: 26px; }
+    /* Laptops: menú completo pero más compacto */
+  @media (max-width: 1440px) {
+    header nav { gap: 16px; }
+    .nav-l { padding-right: 18px; }
+    .nav-r { padding-left: 18px; }
+    header nav a, .lang { font-size: 11px; letter-spacing: .1em; }
+    header .logo { font-size: 24px; }
+    .tools { gap: 14px; }
   }
-  @media (max-width: 860px) {
+
+  /* Tablets y celulares: menú de hamburguesa */
+  @media (max-width: 1180px) {
     header { grid-template-columns: auto 1fr auto; }
     header nav { display: none; }
-    header .logo { font-size: 26px; }
+    header .logo { font-size: 20px; }
     .right { justify-content: flex-end; gap: 6px; }
     .burger { display: grid; place-items: center; }
+    .tools { gap: 12px; }
+    .tools .theme { display: none; }
     header.open { background: var(--bg-2); }
     header.open nav { display: flex; position: fixed; left: 0; right: 0; flex-direction: column; gap: 0; padding: 0 var(--pad); background: var(--bg-2); }
     header.open .nav-l { top: var(--head); padding: 14px var(--pad) 0; }
     header.open .nav-r { top: calc(var(--head) + 104px); padding: 0 var(--pad) 18px; border-bottom: 1px solid rgba(255, 255, 255, .15); }
     header.open nav a { padding: 12px 0; }
-    .tools { gap: 12px; }
-    .theme { width: 34px; height: 34px; }
+    .theme-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 16px 0 4px; border: 0; border-top: 1px solid rgba(255, 255, 255, .15); background: none; color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: left; cursor: pointer; }
+    .theme-row:hover { color: var(--highlight); }
+    .theme-row svg { flex: none; width: 18px; height: 18px; }
+  }
+
+  @media (max-width: 520px) {
+    header .logo { font-size: 18px; }
   }
 </style>

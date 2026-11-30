@@ -1,43 +1,26 @@
 {
   "site": {
-    "name": "El Limo",
+    "name": "Cabañas Alpinas",
     "lang": "es",
     "title": "Cabañas Alpinas El Limo — Hospedaje en la montaña de Metapán",
     "description": "Cabañas en la montaña de Metapán, El Salvador, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad. Hospedaje, gastronomía rural, Parque Geoturístico El Limo y turismo sostenible."
   },
   "form": {
-    "access_key": "fk_your_access_key"
+    "access_key": "fk_ZbyBEasyYi9uKzvHsJaFGhMJ"
   },
   "header": {
     "lang_label": "EN",
-    "nav_left": [
-      {
-        "label": "Nosotros",
-        "href": "#about"
-      },
-      {
-        "label": "Hospedaje",
-        "href": "#projects"
-      },
-      {
-        "label": "Sostenibilidad",
-        "href": "#sustain"
-      }
+           "nav_left": [
+      { "label": "Nosotros", "href": "#about" },
+      { "label": "Hospedaje", "href": "#projects" },
+      { "label": "Experiencias", "href": "#services" }
     ],
     "nav_right": [
-      {
-        "label": "Experiencias",
-        "href": "#services"
-      },
-      {
-        "label": "Calidad del aire",
-        "href": "#air"
-      },
-      {
-        "label": "Contacto",
-        "href": "#contact"
-      }
+      { "label": "Sostenibilidad", "href": "#sustain" },
+      { "label": "Calidad del aire", "href": "#air" },
+      { "label": "Contacto", "href": "#contact" }
     ],
+    
     "lang_href": "/en/",
     "lang_title": "View this site in English",
     "theme_dark": "Activar modo oscuro",
@@ -177,7 +160,7 @@
     "label_name": "Nombre",
     "label_email": "Correo *",
     "label_phone": "Teléfono / WhatsApp *",
-    "label_message": "Comentarios (fechas y número de personas)",
+    "label_message": "Comentarios",
     "topics_legend": "¿Sobre qué quieres consultar?",
     "topics": [
       {
@@ -203,7 +186,38 @@
     "again": "Enviar otro mensaje",
     "sending": "Enviando…",
     "error": "No se pudo enviar. Inténtalo de nuevo.",
-    "error_net": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."
+    "error_net": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+    "phone": "+503 7568-3400",
+    "phone_href": "tel:+50375683400",
+    "email": "geoparquelimo@gmail.com",
+    "address": "Cantón El Limo, Metapán, Santa Ana Norte, El Salvador",
+    "directions_href": "#location",
+    "socials": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/cascada.limo"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/geoparquelimo"
+      }
+    ],
+    "title": "Reserva tu estadía",
+    "intro": "Cuéntanos tus fechas y cuántas personas vienen. Te respondemos con disponibilidad e indicaciones para llegar.",
+    "wa_label": "Escríbenos por WhatsApp",
+    "wa_link": "https://wa.me/50375683400?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Caba%C3%B1as%20Alpinas%20El%20Limo",
+    "directions": "Ver cómo llegar",
+    "social_title": "Síguenos",
+    "label_arrival": "Llegada",
+    "label_departure": "Salida",
+    "label_guests": "Personas",
+    "label_lodging": "Alojamiento",
+    "lodging_options": [
+      "Cabañas Alpinas",
+      "Habitación doble",
+      "Cabaña Familiar",
+      "Aún no lo sé"
+    ]
   },
   "footer": {
     "about": "Hospedaje en la montaña de Metapán, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad. Turismo rural sostenible.",
@@ -251,7 +265,54 @@
     "phone": "+503 7568-3400",
     "phone_href": "https://wa.me/50375683400",
     "email": "geoparquelimo@gmail.com",
-    "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador"
+    "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador",
+    "brand_name": "Cabañas Alpinas El Limo",
+    "copyright_name": "Cabañas Alpinas El Limo",
+    "address": "Cantón El Limo, Metapán, El Salvador",
+    "socials": [
+      {
+        "name": "Facebook",
+        "href": "https://www.facebook.com/cascada.limo"
+      },
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/geoparquelimo"
+      },
+      {
+        "name": "WhatsApp",
+        "href": "https://wa.me/50375683400"
+      }
+    ],
+    "tagline": "Hospedaje de montaña · Conservación · Gastronomía rural · Turismo sostenible",
+    "links_title": "Enlaces rápidos",
+    "contact_title": "Contacto",
+    "rights": "Todos los derechos reservados.",
+    "links": [
+      {
+        "label": "Nosotros",
+        "href": "#about"
+      },
+      {
+        "label": "Hospedaje",
+        "href": "#projects"
+      },
+      {
+        "label": "Experiencias",
+        "href": "#services"
+      },
+      {
+        "label": "Sostenibilidad",
+        "href": "#sustain"
+      },
+      {
+        "label": "Calidad del aire",
+        "href": "#air"
+      },
+      {
+        "label": "Contacto",
+        "href": "#contact"
+      }
+    ]
   },
   "whatsapp": {
     "number": "50375683400",
