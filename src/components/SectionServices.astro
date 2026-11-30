@@ -7,3 +7,26 @@ import c from "../content.json";
     {c.services.items.map((s) => (<a href="#contact" data-in="up" data-service={s.topic} style={`transition-delay:${s.delay}`}><div class="top"><span class="more">{c.services.more}<svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 46 46 8M18 8h28v28" /></svg></span><h3 set:html={s.title_html}></h3></div><div class="ph"><img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy"></div></a>))}
   </div>
 </section>
+
+<style is:global>
+  /* Experiencias: 4 tarjetas; al pasar el mouse se ponen azul río */
+  .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 56px; padding: 0 var(--pad); }
+  .svc a { display: block; }
+  .svc .top { position: relative; height: 170px; padding: 22px 24px; background: var(--light); color: var(--light-ink); transition: background-color .4s, color .4s; }
+  .svc a:hover .top { background: var(--water); color: var(--on-water); }
+  .svc .top h3 { position: absolute; left: 24px; bottom: 20px; font: 400 26px/1.15 var(--sans); letter-spacing: .01em; text-transform: uppercase; }
+  .svc .more { position: absolute; top: 18px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--light-ink); transition: color .4s; }
+  .svc a:hover .more { color: var(--on-water); }
+  .svc .more svg { width: 54px; height: 54px; color: var(--detail); transition: transform .5s var(--ease), color .4s; }
+  .svc a:hover .more svg { color: var(--on-water); transform: translate(4px, -4px); }
+  .svc .ph { aspect-ratio: 4 / 5; }
+  .svc .ph img { transition: transform 1.2s var(--ease); }
+  .svc a:hover .ph img { transform: scale(1.06); }
+  @media (max-width: 1100px) {
+    .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .svc { grid-template-columns: 1fr; }
+    .svc .top { height: 140px; }
+  }
+</style>

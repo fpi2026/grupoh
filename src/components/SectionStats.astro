@@ -6,3 +6,19 @@ import c from "../content.json";
     {c.stats.items.map((n) => (<div><b data-count={n.value}>{n.value}</b><span>{n.label}</span></div>))}
   </div>
 </div>
+
+<style is:global>
+  /* Números: 4 datos con líneas divisorias */
+  .nums-wrap { padding-bottom: 120px; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 var(--pad); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .nums div { padding: 46px 10px; text-align: center; }
+  .nums div + div { border-left: 1px solid var(--line); }
+  .nums b { display: block; font: 400 58px/1 var(--display); color: var(--accent); }
+  .nums span { display: block; margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  @media (max-width: 860px) {
+    .nums { grid-template-columns: 1fr 1fr; }
+    .nums div:nth-child(3) { border-left: 0; }
+    .nums div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .nums b { font-size: 44px; }
+  }
+</style>
