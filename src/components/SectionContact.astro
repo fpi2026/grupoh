@@ -45,12 +45,12 @@ const c = getContent(Astro.url.pathname);
   .fl textarea { min-height: 110px; resize: vertical; }
   .fl label { position: absolute; left: 0; top: 26px; color: var(--light-dim); pointer-events: none; transition: top .3s var(--ease), font-size .3s var(--ease), color .3s; }
   .fl input:focus, .fl textarea:focus { border-bottom-color: var(--light-ink); }
-  .fl input:focus + label, .fl input:not(:placeholder-shown) + label, .fl textarea:focus + label, .fl textarea:not(:placeholder-shown) + label { top: 0; font-size: 12px; color: var(--light-ink); }
+  .fl input:focus + label, .fl input:not(:placeholder-shown) + label, .fl textarea:focus + label, .fl textarea:not(:placeholder-shown) + label { top: 0; font-size: 14px; color: var(--light-ink); }
   .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; border: 0; }
   .chips legend { width: 100%; margin-bottom: 8px; color: var(--light-dim); }
   .chips label { position: relative; cursor: pointer; }
   .chips input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .chips span { display: inline-block; padding: 7px 16px; border: 1px solid var(--detail); border-radius: 999px; font-size: 14px; transition: background-color .25s, color .25s, border-color .25s; }
+  .chips span { display: inline-block; padding: 7px 16px; border: 1px solid var(--detail); border-radius: 999px; font-size: 16px; transition: background-color .25s, color .25s, border-color .25s; }
   .chips label:hover span { border-color: var(--light-ink); }
   .chips input:checked + span { background: var(--light-ink); color: var(--light); border-color: var(--light-ink); }
   .chips input:focus-visible + span { outline: 2px solid var(--light-ink); outline-offset: 2px; }
@@ -58,13 +58,13 @@ const c = getContent(Astro.url.pathname);
   .form .btn { grid-column: 1 / -1; justify-self: center; margin-top: 30px; padding: 18px 44px; border-radius: 999px; }
   .form .btn:hover { background: var(--accent-hover); color: var(--on-accent); }
   .form .btn:disabled { opacity: .6; cursor: progress; }
-  .status { grid-column: 1 / -1; text-align: center; font-size: 14px; }
+  .status { grid-column: 1 / -1; text-align: center; font-size: 16px; }
   .status:empty { display: none; }
   .status.err { color: var(--err); }
-  .credit { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--light-dim); }
+  .credit { grid-column: 1 / -1; text-align: center; font-size: 14px; color: var(--light-dim); }
   .credit a { text-decoration: underline; text-underline-offset: 2px; }
   .thanks { display: none; grid-column: 1 / -1; padding: 26px 0; text-align: center; }
-  .thanks strong { display: block; font: 400 34px/1.2 var(--display); text-transform: uppercase; }
+  .thanks strong { display: block; font: 700 28px/1.25 var(--sans); text-transform: uppercase; }
   .thanks button { margin-top: 18px; padding: 10px 20px; border: 1px solid var(--light-ink); border-radius: 999px; background: none; cursor: pointer; }
   .form.is-sent > :not(.thanks):not(.status) { display: none; }
   .form.is-sent .thanks { display: block; }

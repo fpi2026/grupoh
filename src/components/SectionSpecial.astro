@@ -12,7 +12,7 @@ const s = c.special;
       <article class="spc-card" data-in="up">
         <div class="ph spc-ph">
           {it.video
-            ? <video muted loop playsinline preload="metadata" poster={"/" + it.image} aria-label={it.alt} data-spc-video><source src={"/" + it.video} type="video/mp4" /></video>
+            ? <video muted loop playsinline preload="none" poster={"/" + it.image} aria-label={it.alt} data-spc-video data-src={"/" + it.video}></video>
             : <img src={"/" + it.image} width="800" height="1000" alt={it.alt} loading="lazy" />}
           <span class="spc-tag">{it.tag}</span>
         </div>
@@ -26,11 +26,19 @@ const s = c.special;
 </section>
 
 <script>
-  // El video del rapel se reproduce en bucle, salvo que la persona prefiera menos movimiento
+  // El video del rapel se descarga solo cuando la persona llega a esa tarjeta,
+  // y no se reproduce si prefiere menos movimiento o tiene activado el ahorro de datos
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saver = (navigator as any).connection?.saveData === true;
   document.querySelectorAll("[data-spc-video]").forEach((v) => {
-    if (!(v instanceof HTMLVideoElement) || still) return;
-    v.play().catch(() => {});
+    if (!(v instanceof HTMLVideoElement) || still || saver) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      v.src = v.dataset.src || "";
+      v.play().catch(() => {});
+    }, { rootMargin: "200px" });
+    io.observe(v);
   });
 </script>
 
@@ -40,11 +48,11 @@ const s = c.special;
   .spc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 56px; padding: 0 calc(var(--pad) + 80px); }
   .spc-ph { aspect-ratio: 4 / 5; }
   .spc-ph video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .spc-tag { position: absolute; left: 18px; top: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(4px); }
-  .spc-card h3 { margin-top: 26px; font: 400 32px/1.15 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
+  .spc-tag { position: absolute; left: 18px; top: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(4px); }
+  .spc-card h3 { margin-top: 26px; font: 700 28px/1.25 var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
   .spc-card p { max-width: 52ch; margin-top: 14px; color: var(--ink); }
   .spc-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .spc-card li { padding: 6px 14px; border: 1px solid var(--detail); border-radius: 999px; font-size: 13px; color: var(--dim); }
+  .spc-card li { padding: 6px 14px; border: 1px solid var(--detail); border-radius: 999px; font-size: 15px; color: var(--dim); }
   .spc-card .btn { margin-top: 26px; }
   @media (max-width: 1100px) { .spc-grid { padding: 0 var(--pad); gap: 28px; } }
   @media (max-width: 860px) {

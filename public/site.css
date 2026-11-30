@@ -65,7 +65,7 @@
   --bg-2: var(--verde-bosque);         /* footer y menú del celular */
   --surface: #FFFFFF;                  /* tarjetas */
   --ink: #263A2D;                      /* texto principal */
-  --dim: #5A6B5E;                      /* texto secundario */
+  --dim: #3F4F44;                      /* texto secundario */
   --accent: var(--verde-bosque);       /* botones principales, títulos */
   --accent-hover: var(--verde-musgo);  /* hover de botones */
   --on-accent: #FFFFFF;                /* texto sobre botones */
@@ -98,7 +98,7 @@
   --bg-2: #0A0B0B;
   --surface: #1A1D1C;
   --ink: #E9E4D8;
-  --dim: #A8B89A;
+  --dim: #C3D0B7;
   --accent: #A8B89A;
   --accent-hover: #D6C4A5;
   --on-accent: #142019;
@@ -123,7 +123,7 @@
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .4s, color .4s; }
+body { background: var(--bg); color: var(--ink); font: 400 18px/1.75 var(--sans); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .4s, color .4s; }
 main { overflow-x: clip; } /* blocks waiting to slide in must not widen the page on phones */
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -136,10 +136,10 @@ button, input, textarea { font: inherit; color: inherit; }
    ============================================================ */
 section { padding: 120px 0; }
 .h2 { font: 400 42px/1.4 var(--display); letter-spacing: .04em; text-transform: uppercase; text-align: center; color: var(--accent); }
-.lead { max-width: 52ch; margin: 18px auto 0; text-align: center; color: var(--dim); }
-.caps { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.lead { font-size: 19px; max-width: 52ch; margin: 18px auto 0; text-align: center; color: var(--dim); }
+.caps { font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .logo { font: 400 34px/1 var(--display); letter-spacing: .14em; color: var(--highlight); text-transform: uppercase; }
-.btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background-color .3s, color .3s; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border: 0; border-radius: 0; background: var(--accent); color: var(--on-accent); font: 700 15px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background-color .3s, color .3s; }
 .btn:hover { background: var(--accent-hover); color: var(--on-accent); }
 .btn .arr { transition: transform .4s var(--ease); }
 .btn:hover .arr { transform: translateX(5px); }
@@ -162,3 +162,6 @@ section { padding: 120px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+/* Legibilidad: la fuente Italiana es muy delgada, así que se engrosa un poco en los títulos grandes */
+.h2, .logo, .hero-video .cap h1, .phil-txt h3, .nums b, .air-badge strong, .run, .sus-ftxt h3, .thanks strong { -webkit-text-stroke: .7px currentColor; }
+.phil-txt, .phil-txt h3 { overflow-wrap: anywhere; }

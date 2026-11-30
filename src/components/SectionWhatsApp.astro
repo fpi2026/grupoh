@@ -13,7 +13,7 @@ const href = `https://wa.me/${w.number}?text=${encodeURIComponent(w.message)}`;
   /* Botón flotante de WhatsApp */
   .wa-float { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 16px; border-radius: 999px; background: #25d366; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); transition: transform .3s var(--ease), box-shadow .3s, background-color .3s; }
   .wa-float svg { flex: none; width: 30px; height: 30px; }
-  .wa-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 14px; letter-spacing: .02em; transition: max-width .4s var(--ease); }
+  .wa-label { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 16px; letter-spacing: .02em; transition: max-width .4s var(--ease); }
   .wa-float:hover, .wa-float:focus-visible { transform: translateY(-3px); background: #1ebe5b; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); }
   .wa-float:hover .wa-label, .wa-float:focus-visible .wa-label { max-width: 220px; }
   .wa-float:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
