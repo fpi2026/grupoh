@@ -3,7 +3,7 @@
     "name": "El Limo",
     "lang": "es",
     "title": "Cabañas Alpinas El Limo — Hospedaje en la montaña de Metapán",
-    "description": "Cabañas en la montaña de Metapán, El Salvador, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad. Hospedaje, gastronomía rural y turismo sostenible."
+    "description": "Cabañas en la montaña de Metapán, El Salvador, en el entorno de la Reserva de la Biosfera Trifinio Fraternidad. Hospedaje, gastronomía rural, Parque Geoturístico El Limo y turismo sostenible."
   },
   "form": {
     "access_key": "fk_your_access_key"
@@ -41,20 +41,20 @@
   },
   "projects": {
     "heading": "Hospedaje",
-    "lead": "Despierta entre montañas, escuchando aves y respirando aire fresco. Opciones para parejas, familias y grupos. Desliza para ver todas.",
+    "lead": "Despierta entre montañas, escuchando aves y respirando aire fresco. Cabañas alpinas, habitaciones dobles con baño privado y una cabaña familiar, para parejas, familias y grupos. Desliza para ver todas.",
     "items": [
       {
-        "title": "Cabañas Alpinas",
+        "title": "Cabañas Alpinas · 5 personas",
         "image": "img/cat-1.webp",
         "alt": "Cabaña alpina de madera rodeada de bosque"
       },
       {
-        "title": "Habitaciones dobles",
+        "title": "Habitaciones dobles · baño privado",
         "image": "img/cat-2.webp",
         "alt": "Habitación doble con baño privado en la montaña"
       },
       {
-        "title": "Cabaña Familiar",
+        "title": "Cabaña Familiar · 10 camas",
         "image": "img/cat-3.webp",
         "alt": "Cabaña familiar con varias habitaciones para grupos"
       }
@@ -65,7 +65,7 @@
     "title_html": "Descansar en la montaña<br>y cuidar el bosque",
     "image": "img/founder.webp",
     "alt": "Cabañas Alpinas El Limo entre el bosque de Metapán",
-    "body_html": "<p>Somos un emprendimiento familiar salvadoreño en el cantón El Limo, Metapán, dentro del entorno de la Reserva de la Biosfera Trifinio Fraternidad. Ofrecemos hospedaje rodeado de vegetación, aire fresco, tranquilidad y paisajes de montaña.</p><p>No solo ofrecemos un lugar para dormir: es la oportunidad de reconectar con la naturaleza y de participar en un modelo de turismo que ayuda a proteger los bosques, el agua y la biodiversidad, y que genera oportunidades para las familias rurales.</p>",
+    "body_html": "<p>Somos un emprendimiento familiar salvadoreño en el cantón El Limo, Metapán, dentro del entorno de la Reserva de la Biosfera Trifinio Fraternidad. Ofrecemos hospedaje rodeado de vegetación, aire fresco, tranquilidad y paisajes de montaña.</p><p>No solo ofrecemos un lugar para dormir: es la oportunidad de reconectar con la naturaleza y de participar en un modelo de turismo que ayuda a proteger más de 100 manzanas de bosque, el agua y la biodiversidad, y que genera oportunidades para las familias rurales.</p><p>Nuestros huéspedes pueden complementar su estadía con el Parque Geoturístico El Limo: cascada, bosque nebuloso y un museo de fósiles marinos del Cretácico.</p>",
     "sign_name": "Cabañas Alpinas El Limo,",
     "sign_role": "Emprendimiento familiar · Metapán",
     "button": "Leer más"
@@ -109,7 +109,7 @@
     "items": [
       {
         "value": "100",
-        "label": "Manzanas de bosque en conservación"
+        "label": "Manzanas de bosque en conservación (o más)"
       },
       {
         "value": "2",
@@ -128,13 +128,13 @@
   "air": {
     "kicker": "Ciencia y monitoreo ambiental",
     "heading": "Calidad del aire",
-    "lead": "En Cabañas Alpinas El Limo contamos con una estación de monitoreo de calidad del aire, desarrollada en un proyecto con la Universidad de El Salvador (UES) y AireSV. Las mediciones registran una calidad del aire excelente, y puedes consultarlas en cualquier momento.",
+    "lead": "En Cabañas Alpinas El Limo contamos con una estación de monitoreo de calidad del aire, desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV. Permite consultar el Índice de Calidad del Aire, las partículas PM2.5 y PM10 y el CO₂, según las mediciones disponibles.",
     "quote": "En El Limo, la naturaleza también se estudia para comprenderla y protegerla.",
     "button": "Ver mediciones en AireSV",
     "link": "https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
     "note": "Los datos se consultan en la app de AireSV o en su sitio web.",
-    "badge_value": "Excelente",
-    "badge_label": "Calidad del aire medida en El Limo",
+    "badge_value": "Datos abiertos",
+    "badge_label": "Consulta las mediciones en AireSV",
     "metrics": [
       {
         "name": "ICA",
@@ -230,7 +230,12 @@
     "hours": "Reservaciones por WhatsApp",
     "phone": "+503 7568-3400",
     "phone_href": "https://wa.me/50375683400",
-    "email": "",
+    "email": "geoparquelimo@gmail.com",
     "copyright": "© Cabañas Alpinas El Limo · Cantón El Limo, Metapán, Santa Ana Norte, El Salvador"
+  },
+  "whatsapp": {
+    "number": "50375683400",
+    "message": "Hola, quisiera información y disponibilidad en Cabañas Alpinas El Limo.",
+    "label": "Escríbenos por WhatsApp"
   }
 }

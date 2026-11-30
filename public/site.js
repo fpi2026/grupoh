@@ -101,7 +101,7 @@
         .then(function (res) { return res.json().catch(function () { return null; }); })
         .then(function (result) {
           if (result && result.success === true) {
-            var n = $("[data-name]", form); if (n) n.textContent = first || "there";
+            var n = $("[data-name]", form); if (n) n.textContent = first || "";
             form.reset();
             form.classList.add("is-sent");
             var thanks = $(".thanks", form); if (thanks) thanks.focus();
