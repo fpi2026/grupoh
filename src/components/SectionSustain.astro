@@ -1,5 +1,5 @@
 ---
-import { getContent, url } from "../i18n";
+import { getContent } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.sustain;
 const f = s.forest;
@@ -17,7 +17,9 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
   </div>
 
   <div class="sus-top">
-    <div class="ph sus-img" data-in="right"><img src={url(s.image)} width="800" height="1000" alt={s.alt} loading="lazy"></div>
+    <div class="ph sus-img" data-in="right">
+      <img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy">
+    </div>
     <div class="sus-txt" data-in="left">
       <ol class="sus-list">
         {s.practices.map((p) => (
@@ -40,7 +42,18 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       <p>{f.fauna_text}</p>
       <ul class="sus-badges">{f.badges.map((b) => (<li>{b}</li>))}</ul>
     </div>
-    <div class="ph sus-fimg" data-in="left"><img src={"/" + f.image} width="800" height="1000" alt={f.alt} loading="lazy"></div>
+    <div class="ph sus-fimg" data-in="left">
+      <div class="sl-track" data-sl>
+        {slides.map((it, i) => (
+          <div class={"sl-slide" + (i === 0 ? " active" : "")}>
+            {it.image && <img src={"/" + it.image} width="800" height="1000" alt={it.alt || ""} loading="eager" draggable="false">}
+            {it.video && (
+              <video class="sl-video" src={"/" + it.video} poster={it.image ? "/" + it.image : undefined} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
@@ -76,7 +89,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       timer = window.setTimeout(() => {
         if (visible && !hovering && !document.hidden) show(idx + 1);
         schedule();
-      }, hasVideo ? 4500 : 4500);
+      }, hasVideo ? 4000 : 4500);
     };
 
     // Solo se mueve (y el video solo corre) mientras la sección se ve
@@ -112,8 +125,8 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
 
 <style is:global>
 /* Junta Sostenibilidad con Calidad del Aire */
-  #sustain { padding-bottom: 40px !important; }
-  #air { padding-top: 40px !important; }
+  #sustain { padding-bottom: 34px !important; }
+  #air { padding-top: 34px !important; }
   /* Encabezado centrado arriba de lado a lado */
   /* Reduce el espacio vertical entre Actividades complementarias y Sostenibilidad */
   #special { padding-bottom: 34px !important; }
