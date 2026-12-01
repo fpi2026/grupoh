@@ -72,34 +72,91 @@
   "services": {
     "heading": "Experiences",
     "more": "See more",
+    "close": "Close details",
+    "ask": "Check availability",
     "items": [
-      {
+     {
         "title_html": "From the farm<br>to your table",
+        "title": "From the farm to your table",
+        "tag": "Rural gastronomy",
         "topic": "Gastronomy",
         "image": "img/svc-3.webp",
+        "media": [
+          { "type": "video", "src": "video/gastronomia.mp4", "poster": "img/svc-3.webp" },
+          { "type": "image", "src": "img/svc-3.webp" },
+          { "type": "image", "src": "img/svc-3b.webp" }
+        ],
         "alt": "Traditional Salvadoran breakfast, free-range hen, tilapia, and local dairy products",
-        "delay": "0s"
+        "delay": "0s",
+        "summary": "Savor homemade dishes prepared with fresh ingredients from our garden and local El Limo producers, including traditional Salvadoran breakfasts, free-range hen, tilapia, and artisanal dairy.",
+        "facts": [
+          "Fresh garden & local farm ingredients",
+          "Arranged with advance booking",
+          "Options for families and groups"
+        ]
       },
-      {
+{
         "title_html": "El Limo Waterfall<br>& hiking",
+        "title": "El Limo Waterfall & hiking",
+        "tag": "Geotourism Park",
         "topic": "Geotourism Park visit",
         "image": "img/svc-1.webp",
+        "media": [
+          { "type": "video", "src": "video/cascada.mp4", "poster": "img/svc-1.webp" },
+          { "type": "image", "src": "img/svc-1.webp" }
+        ],
         "alt": "Interpretive hike to El Limo Waterfall and birdwatching",
-        "delay": ".08s"
+        "delay": ".08s",
+        "summary": "Walk along interpretive trails surrounded by mountain forest to reach the iconic El Limo Waterfall—a guided experience ideal for enjoying natural pools, crisp air, and birdwatching.",
+        "facts": [
+          "Guided hike along nature trails",
+          "Resident & migratory birdwatching",
+          "Subject to weather & advance booking"
+        ]
       },
+
       {
-        "title_html": "Geological &<br>Paleontological Museum",
-        "topic": "Geotourism Park visit",
-        "image": "img/svc-2.webp",
-        "alt": "Upper Cretaceous marine fossils: ammonites, rudists, bivalves, and gastropods",
-        "delay": ".16s"
-      },
-      {
-        "title_html": "Environmental education<br>& cloud forest",
+  "title_html": "Geological Museum<br>and Fossils",
+  "title": "El Limo Geological and Paleontological Museum",
+  "tag": "Geological heritage",
+  "topic": "Visita al Parque Geoturístico",
+  "image": "img/svc-2.webp",
+        "media": [
+          { "type": "image", "src": "img/svc-2.webp" },
+          { "type": "image", "src": "img/svc-2b.webp" },
+          { "type": "image", "src": "img/svc-2c.webp" },
+          { "type": "image", "src": "img/svc-2d.webp" },
+          { "type": "image", "src": "img/svc-2e.webp" }
+        ],
+  "alt": "Ammonites, marine fossils at the El Limo Geological and Paleontological Museum",
+  "delay": ".16s",
+  "summary": "Discover the geological history of Metapán through fossils of ancient marine organisms from the Upper Cretaceous: ammonites, rudists, bivalves and gastropods.",
+  "facts": [
+    "Upper Cretaceous marine fossils",
+    "Science outreach and environmental education",
+    "For families, students and researchers"
+  ]
+},
+      
+     {
+        "title_html": "Cloud forest &<br>education",
+        "title": "Environmental education & cloud forest",
+        "tag": "Conservation · Trifinio",
         "topic": "Groups and educational visits",
-        "image": "img/svc-4.webp",
-        "alt": "Educational tours and forest bathing in Metapán",
-        "delay": ".24s"
+        "image": "video/bosque-corto.mp4",
+        "poster": "img/svc-4.webp",
+        "media": [
+          { "type": "video", "src": "video/bosque-corto.mp4", "poster": "img/svc-4.webp" },
+          { "type": "image", "src": "img/svc-4.webp" }
+        ],
+        "alt": "Educational tours, birdwatching, and forest bathing in Metapán",
+        "delay": ".24s",
+        "summary": "Explore over 100 manzanas of protected cloud forest in the Trifinio Fraternidad Biosphere Reserve through forest bathing, birdwatching, and hands-on interpretive tours focused on biodiversity and conservation.",
+        "facts": [
+          "Over 100 manzanas of protected cloud forest",
+          "Forest bathing, birdwatching & environmental education",
+          "For families, schools, universities & researchers (advance booking)"
+        ]
       }
     ]
   },

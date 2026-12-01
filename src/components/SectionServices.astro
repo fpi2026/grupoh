@@ -4,33 +4,601 @@ const c = getContent(Astro.url.pathname);
 ---
 <section id="services" aria-labelledby="services-h">
   <h2 class="h2" id="services-h" data-in="down">{c.services.heading}</h2>
-  <div class="svc">
-    {c.services.items.map((s) => (<a href="#contact" data-in="up" data-service={s.topic} style={`transition-delay:${s.delay}`}><div class="top"><span class="more">{c.services.more}<svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 46 46 8M18 8h28v28" /></svg></span><h3 set:html={s.title_html}></h3></div><div class="ph"><img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy"></div></a>))}
+
+  <div class="svc" data-svc-track>
+    {c.services.items.map((s, idx) => (
+      <button
+        type="button"
+        class="svc-card"
+        data-in="up"
+        data-svc-open={idx}
+        style={`transition-delay:${s.delay}`}
+      >
+        <div class="top">
+          <span class="more">
+            {c.services.more}
+            <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 46 46 8M18 8h28v28" />
+            </svg>
+          </span>
+          <h3 set:html={s.title_html}></h3>
+        </div>
+       <div class="ph">
+          {s.image.endsWith(".mp4") ? (
+            <video src={"/" + s.image} poster={s.poster ? "/" + s.poster : undefined} autoplay muted loop playsinline></video>
+          ) : (
+            <img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy" draggable="false">
+          )}
+        </div>
+      </button>
+    ))}
   </div>
+
+  <!-- Indicadores de paginación del carrusel en vista móvil -->
+  <div class="svc-dots" role="tablist" aria-label={c.services.heading}>
+    {c.services.items.map((s, i) => (
+      <button
+        type="button"
+        class:list={["svc-dot", { active: i === 0 }]}
+        data-svc-dot={i}
+        aria-label={s.title || s.topic}
+        aria-pressed={i === 0 ? "true" : "false"}
+      ></button>
+    ))}
+  </div>
+
+  <!-- Modal de detalle y galería multimedia de la experiencia -->
+  <dialog class="svc-modal" data-svc-modal aria-labelledby="svc-modal-title">
+    <div class="svc-modal-box">
+      <button type="button" class="svc-modal-close" data-svc-close aria-label={c.services.close || "Cerrar"}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="svc-modal-media">
+        <img src="" alt="" data-svc-img>
+        <video class="svc-modal-vid" data-svc-vid muted loop playsinline preload="none" hidden></video>
+        <div class="svc-modal-thumbs" data-svc-thumbs></div>
+      </div>
+      <div class="svc-modal-body">
+        <span class="svc-modal-tag" data-svc-tag></span>
+        <h3 class="svc-modal-title" id="svc-modal-title" data-svc-title></h3>
+        <p class="svc-modal-text" data-svc-summary></p>
+        <ul class="svc-modal-facts" data-svc-facts></ul>
+        <a href="#contact" class="svc-modal-cta" data-svc-cta>{c.services.ask || "Consultar disponibilidad"}</a>
+      </div>
+    </div>
+  </dialog>
 </section>
 
+<script id="svc-data" type="application/json" set:html={JSON.stringify(c.services.items)}></script>
+
+<script>
+  type MediaItem = { type?: "image" | "video"; src: string; poster?: string };
+
+  const dataEl = document.getElementById("svc-data");
+  const modal = document.querySelector<HTMLDialogElement>("[data-svc-modal]");
+  const openers = document.querySelectorAll<HTMLButtonElement>("[data-svc-open]");
+  const closeBtn = modal?.querySelector<HTMLButtonElement>("[data-svc-close]");
+
+  if (dataEl && modal && openers.length) {
+    const items = JSON.parse(dataEl.textContent || "[]");
+    const imgEl = modal.querySelector<HTMLImageElement>("[data-svc-img]");
+    const vidEl = modal.querySelector<HTMLVideoElement>("[data-svc-vid]");
+    const thumbsEl = modal.querySelector<HTMLElement>("[data-svc-thumbs]");
+    const tagEl = modal.querySelector<HTMLElement>("[data-svc-tag]");
+    const titleEl = modal.querySelector<HTMLElement>("[data-svc-title]");
+    const summaryEl = modal.querySelector<HTMLElement>("[data-svc-summary]");
+    const factsEl = modal.querySelector<HTMLUListElement>("[data-svc-facts]");
+    const ctaEl = modal.querySelector<HTMLAnchorElement>("[data-svc-cta]");
+
+    let currentTopic = "";
+    let autoTimer: number | null = null;
+
+    const stopAuto = () => {
+      if (autoTimer !== null) {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
+    const stopVideo = () => {
+      if (!vidEl) return;
+      vidEl.pause();
+      vidEl.removeAttribute("src");
+      vidEl.load();
+      vidEl.hidden = true;
+    };
+
+    const setActiveThumb = (activeIdx: number) => {
+      if (!thumbsEl) return;
+      thumbsEl.querySelectorAll<HTMLButtonElement>(".svc-thumb").forEach((b, idx) => {
+        b.classList.toggle("active", idx === activeIdx);
+      });
+    };
+
+    const showMedia = (entry: MediaItem, altText: string) => {
+      if (entry.type === "video" && vidEl) {
+        if (imgEl) imgEl.hidden = true;
+        vidEl.hidden = false;
+        vidEl.poster = entry.poster ? "/" + entry.poster.replace(/^\/+/, "") : "";
+        vidEl.src = "/" + entry.src.replace(/^\/+/, "");
+        vidEl.play().catch(() => {});
+      } else {
+        stopVideo();
+        if (imgEl) {
+          imgEl.hidden = false;
+          imgEl.src = "/" + entry.src.replace(/^\/+/, "");
+          imgEl.alt = altText;
+        }
+      }
+    };
+
+    const closeModal = () => {
+      stopAuto();
+      stopVideo();
+      modal.close();
+    };
+
+    const openModal = (idx: number) => {
+      const item = items[idx];
+      if (!item) return;
+      stopAuto();
+      currentTopic = item.topic || "";
+
+      const gallery: MediaItem[] = item.media?.length
+        ? item.media
+        : [{ type: "image", src: item.image }];
+
+      let currentSlide = 0;
+      const altText = item.alt || item.title || "";
+
+      const goToSlide = (targetIdx: number) => {
+        currentSlide = (targetIdx + gallery.length) % gallery.length;
+        showMedia(gallery[currentSlide], altText);
+        setActiveThumb(currentSlide);
+      };
+
+     const startAuto = () => {
+        stopAuto();
+        if (gallery.length <= 1) return;
+        const delay = idx === 3 && gallery[currentSlide]?.type === "video" ? 20000 : 4000;
+        autoTimer = window.setTimeout(() => {
+          goToSlide(currentSlide + 1);
+          startAuto();
+        }, delay);
+      };
+
+      goToSlide(0);
+
+      if (thumbsEl) {
+        if (gallery.length > 1) {
+          thumbsEl.innerHTML = gallery
+            .map((m, i) => {
+              const rawThumb = m.type === "video" ? (m.poster || item.image) : m.src;
+              const thumbSrc = "/" + rawThumb.replace(/^\/+/, "");
+              const badge = m.type === "video" ? `<span class="svc-thumb-play">▶</span>` : "";
+              return `<button type="button" class="svc-thumb${i === 0 ? " active" : ""}" data-media-idx="${i}" aria-label="Vista ${i + 1}"><img src="${thumbSrc}" alt="">${badge}</button>`;
+            })
+            .join("");
+
+          thumbsEl.querySelectorAll<HTMLButtonElement>(".svc-thumb").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const mIdx = Number(btn.dataset.mediaIdx || 0);
+              goToSlide(mIdx);
+              startAuto();
+            });
+          });
+        } else {
+          thumbsEl.innerHTML = "";
+        }
+      }
+
+      if (tagEl) tagEl.textContent = item.tag || item.topic || "";
+      if (titleEl) titleEl.textContent = item.title || "";
+      if (summaryEl) summaryEl.textContent = item.summary || "";
+      if (factsEl) {
+        factsEl.innerHTML = (item.facts || [])
+          .map((f: string) => `<li>${f}</li>`)
+          .join("");
+      }
+
+      modal.showModal();
+      startAuto();
+    };
+
+    openers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.svcOpen || 0);
+        openModal(idx);
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeModal);
+    modal.addEventListener("close", () => {
+      stopAuto();
+      stopVideo();
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    ctaEl?.addEventListener("click", () => {
+      closeModal();
+      if (!currentTopic) return;
+      const checkboxes = document.querySelectorAll<HTMLInputElement>('#contact input[type="checkbox"]');
+      checkboxes.forEach((cb) => {
+        if (cb.value.toLowerCase() === currentTopic.toLowerCase()) {
+          cb.checked = true;
+        }
+      });
+    });
+  }
+
+  // Control de indicadores de paginación del carrusel en móvil
+  const svcTrack = document.querySelector<HTMLElement>("[data-svc-track]");
+  const svcCards = svcTrack ? Array.from(svcTrack.querySelectorAll<HTMLElement>(".svc-card")) : [];
+  const svcDots = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-svc-dot]"));
+
+  if (svcTrack && svcCards.length && svcDots.length) {
+    const setSvcActive = (idx: number) => {
+      svcDots.forEach((d, i) => {
+        const on = i === idx;
+        d.classList.toggle("active", on);
+        d.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+
+    svcDots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        const target = svcCards[i];
+        if (!target) return;
+        const maxScroll = svcTrack.scrollWidth - svcTrack.clientWidth;
+        const left = i === svcCards.length - 1
+          ? maxScroll
+          : Math.min(maxScroll, target.offsetLeft - svcCards[0].offsetLeft);
+        svcTrack.scrollTo({ left, behavior: "smooth" });
+        setSvcActive(i);
+      });
+    });
+
+    svcTrack.addEventListener("scroll", () => {
+      const maxScroll = svcTrack.scrollWidth - svcTrack.clientWidth;
+      if (maxScroll <= 0) return;
+      if (svcTrack.scrollLeft >= maxScroll - 8) {
+        setSvcActive(svcCards.length - 1);
+        return;
+      }
+      const ratio = svcTrack.scrollLeft / maxScroll;
+      const idx = Math.round(ratio * (svcCards.length - 1));
+      setSvcActive(idx);
+    }, { passive: true });
+  }
+</script>
+
 <style is:global>
-/* Quita el espacio gigante entre Hospedaje y Experiencias */
+  /* Ajuste de espaciado vertical entre Hospedaje y Experiencias */
   #projects { padding-bottom: 24px !important; }
   #services { padding-top: 24px !important; }
-  /* Experiencias: 4 tarjetas; al pasar el mouse se ponen azul río */
-  .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 56px; padding: 0 var(--pad); }
-  .svc a { display: block; }
-  .svc .top { position: relative; height: 170px; padding: 22px 24px; background: var(--light); color: var(--light-ink); transition: background-color .4s, color .4s; }
-  .svc a:hover .top { background: var(--water); color: var(--on-water); }
-  .svc .top h3 { position: absolute; left: 24px; bottom: 20px; font: 400 26px/1.15 var(--sans); letter-spacing: .01em; text-transform: uppercase; }
-  .svc .more { position: absolute; top: 18px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--light-ink); transition: color .4s; }
-  .svc a:hover .more { color: var(--on-water); }
-  .svc .more svg { width: 54px; height: 54px; color: var(--detail); transition: transform .5s var(--ease), color .4s; }
-  .svc a:hover .more svg { color: var(--on-water); transform: translate(4px, -4px); }
-  .svc .ph { aspect-ratio: 4 / 5; }
-  .svc .ph img { transition: transform 1.2s var(--ease); }
-  .svc a:hover .ph img { transform: scale(1.06); }
+
+  /* Cuadrícula de tarjetas de experiencias en escritorio */
+  .svc {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+    padding: 0 var(--pad);
+  }
+  .svc-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .svc .top {
+    position: relative;
+    height: 156px;
+    padding: 20px 22px;
+    background: var(--light);
+    color: var(--light-ink);
+    transition: background-color .4s, color .4s;
+  }
+  .svc-card:hover .top,
+  .svc-card:focus-visible .top {
+    background: #244536;
+    color: #F5F1E8;
+  }
+  .svc .top h3 {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 18px;
+    margin: 0;
+    font: 400 23px/1.16 var(--sans);
+    letter-spacing: .01em;
+    text-transform: uppercase;
+  }
+  .svc .more {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--light-ink);
+    transition: color .4s;
+  }
+  .svc-card:hover .more,
+  .svc-card:focus-visible .more {
+    color: #F5F1E8;
+  }
+  .svc .more svg {
+    width: 42px;
+    height: 42px;
+    color: var(--detail);
+    transition: transform .5s var(--ease), color .4s;
+  }
+  .svc-card:hover .more svg,
+  .svc-card:focus-visible .more svg {
+    color: #F5F1E8;
+    transform: translate(4px, -4px);
+  }
+  .svc .ph {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .svc .ph img,
+  .svc .ph video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s var(--ease);
+  }
+  .svc-card:hover .ph img,
+  .svc-card:hover .ph video {
+    transform: scale(1.06);
+  }
+
+  /* Indicadores de paginación ocultos en escritorio */
+  .svc-dots { display: none; }
+
+  /* Estilos aislados del modal de detalle */
+  dialog.svc-modal {
+    width: min(860px, 92vw) !important;
+    max-width: 92vw !important;
+    max-height: 88vh !important;
+    padding: 0 !important;
+    border: 1px solid rgba(128, 128, 128, .25) !important;
+    background: var(--bg, #F5F1E8) !important;
+    color: var(--ink, #1A241E) !important;
+    margin: auto !important;
+    overflow: hidden !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4) !important;
+  }
+  dialog.svc-modal:not([open]) {
+    display: none !important;
+  }
+  dialog.svc-modal::backdrop {
+    background: rgba(12, 20, 16, .72);
+    backdrop-filter: blur(4px);
+  }
+  .svc-modal-box {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 44% 56% !important;
+    width: 100% !important;
+    max-height: 88vh !important;
+  }
+  .svc-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(20, 32, 26, .8);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .25s ease;
+  }
+  .svc-modal-close:hover { background: #244536; }
+
+  .svc-modal-media {
+    position: relative;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 380px !important;
+    max-height: 88vh !important;
+    background: #14201a;
+    overflow: hidden;
+  }
+  .svc-modal-media > img,
+  .svc-modal-vid {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+  }
+  .svc-modal-media > img[hidden],
+  .svc-modal-vid[hidden] {
+    display: none !important;
+  }
+  .svc-modal-thumbs {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+  }
+  .svc-thumb {
+    position: relative;
+    width: 54px !important;
+    height: 40px !important;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, .6);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #000;
+    opacity: .82;
+    transition: opacity .2s, border-color .2s;
+  }
+  .svc-thumb.active,
+  .svc-thumb:hover {
+    opacity: 1;
+    border-color: #F5F1E8;
+  }
+  .svc-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+  }
+  .svc-thumb-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .svc-modal-body {
+    padding: 36px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    min-width: 0;
+  }
+  .svc-modal-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 10px;
+    margin-bottom: 14px;
+    background: var(--light);
+    color: var(--light-ink);
+    font: 700 10.5px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .svc-modal-title {
+    margin: 0 0 14px;
+    font: 400 clamp(24px, 2.8vw, 32px)/1.15 var(--display);
+    color: inherit;
+    word-break: normal;
+  }
+  .svc-modal-text {
+    margin: 0 0 18px;
+    font: 400 15px/1.65 var(--sans);
+    opacity: .9;
+  }
+  .svc-modal-facts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    display: grid;
+    gap: 8px;
+  }
+  .svc-modal-facts li {
+    position: relative;
+    padding-left: 18px;
+    font: 500 13.5px/1.45 var(--sans);
+  }
+  .svc-modal-facts li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #244536;
+    font-weight: 700;
+  }
+  .svc-modal-cta {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 13px 24px;
+    background: #244536;
+    color: #F5F1E8;
+    font: 600 12px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity .25s ease;
+  }
+  .svc-modal-cta:hover { opacity: .9; }
+
   @media (max-width: 1100px) {
     .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .svc { grid-template-columns: 1fr; }
-    .svc .top { height: 140px; }
+    .svc {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+    }
+    .svc::-webkit-scrollbar { display: none; }
+    .svc-card { flex: 0 0 80vw; scroll-snap-align: start; }
+    .svc .top { height: 126px; padding: 16px 18px; }
+    .svc .top h3 { left: 18px; right: 18px; bottom: 16px; font-size: 20px; }
+    .svc .more { top: 14px; right: 16px; }
+    .svc .more svg { width: 34px; height: 34px; }
+
+    .svc-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .svc-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(36, 69, 54, .28);
+      cursor: pointer;
+      transition: width .25s ease, background-color .25s ease;
+    }
+    .svc-dot.active { width: 26px; background: #244536; }
+
+    dialog.svc-modal { overflow-y: auto !important; }
+    .svc-modal-box {
+      grid-template-columns: 1fr !important;
+      max-height: none !important;
+    }
+    .svc-modal-media {
+      min-height: 220px !important;
+      height: 240px !important;
+    }
+    .svc-modal-body { padding: 24px 22px 28px; }
   }
+.svc-modal-media > img[src*="svc-2"] {
+    object-fit: contain !important;
+  }
+  
+  /* Ajuste de espaciado vertical entre Experiencias y Turismo Científico */
+  #services { padding-bottom: 24px !important; }
+  #special { padding-top: 24px !important; }
 </style>

@@ -72,34 +72,89 @@
   "services": {
     "heading": "Experiencias",
     "more": "Ver más",
+    "close": "Cerrar detalle",
+    "ask": "Consultar disponibilidad",
     "items": [
       {
         "title_html": "De la granja<br>a tu mesa",
+        "title": "De la granja a tu mesa",
+        "tag": "Gastronomía rural",
         "topic": "Gastronomía",
         "image": "img/svc-3.webp",
+        "media": [
+          { "type": "video", "src": "video/gastronomia.mp4", "poster": "img/svc-3.webp" },
+          { "type": "image", "src": "img/svc-3.webp" },
+          { "type": "image", "src": "img/svc-3b.webp" }
+        ],
         "alt": "Desayuno típico salvadoreño, gallina india, tilapia y lácteos locales",
-        "delay": "0s"
+        "delay": "0s",
+        "summary": "Disfruta platillos preparados con ingredientes frescos de nuestra huerta y productores locales de El Limo. Ofrecemos desayunos típicos salvadoreños, gallina india, tilapia y lácteos artesanales de la zona.",
+        "facts": [
+          "Ingredientes de huerta y finca local",
+          "Coordinación con reservación previa",
+          "Opciones para familias y grupos"
+        ]
       },
-      {
-        "title_html": "Cascada El Limo<br>y senderismo",
+     {
+        "title_html": "Cascada El Limo<br>y senderos",
+        "title": "Cascada El Limo y senderismo",
+        "tag": "Parque Geoturístico",
         "topic": "Visita al Parque Geoturístico",
         "image": "img/svc-1.webp",
+        "media": [
+          { "type": "video", "src": "video/cascada.mp4", "poster": "img/svc-1.webp" },
+          { "type": "image", "src": "img/svc-1.webp" }
+        ],
         "alt": "Caminata interpretativa hacia la Cascada El Limo y observación de aves",
-        "delay": ".08s"
+        "delay": ".08s",
+        "summary": "Recorre senderos interpretativos rodeados de vegetación hasta llegar a la emblemática Cascada El Limo. Una experiencia guiada ideal para disfrutar pozas naturales, aire puro y observación de aves en su hábitat.",
+        "facts": [
+          "Caminata guiada por senderos naturales",
+          "Avistamiento de aves residentes y migratorias",
+          "Sujeto a clima y reservación previa"
+        ]
       },
       {
-        "title_html": "Museo Geológico<br>y Paleontológico",
-        "topic": "Visita al Parque Geoturístico",
-        "image": "img/svc-2.webp",
-        "alt": "Fósiles marinos del Cretácico Superior: ammonites, rudistas, bivalvos y gasterópodos",
-        "delay": ".16s"
-      },
+  "title_html": "Museo Geológico<br>y Fósiles",
+  "title": "Museo Geológico y Paleontológico El Limo",
+  "tag": "Patrimonio geológico",
+  "topic": "Visita al Parque Geoturístico",
+  "image": "img/svc-2.webp",
+        "media": [
+          { "type": "image", "src": "img/svc-2.webp" },
+          { "type": "image", "src": "img/svc-2b.webp" },
+          { "type": "image", "src": "img/svc-2c.webp" },
+          { "type": "image", "src": "img/svc-2d.webp" },
+          { "type": "image", "src": "img/svc-2e.webp" }
+        ],
+  "alt": "Ammonites, fósiles marinos del Museo Geológico y Paleontológico El Limo",
+  "delay": ".16s",
+  "summary": "Conoce la historia geológica de Metapán a través de fósiles de antiguos organismos marinos del Cretácico Superior: ammonites, rudistas, bivalvos y gasterópodos.",
+  "facts": [
+    "Fósiles marinos del Cretácico Superior",
+    "Divulgación científica y educación ambiental",
+    "Para familias, estudiantes e investigadores"
+  ]
+},
       {
-        "title_html": "Educación ambiental<br>y bosque nebuloso",
+        "title_html": "Bosque nebuloso<br>y educación",
+        "title": "Educación ambiental y bosque nebuloso",
+        "tag": "Conservación · Trifinio",
         "topic": "Grupos y visitas educativas",
-        "image": "img/svc-4.webp",
-        "alt": "Recorridos educativos y baños de bosque en Metapán",
-        "delay": ".24s"
+        "image": "video/bosque-corto.mp4",
+        "poster": "img/svc-4.webp",
+        "media": [
+          { "type": "video", "src": "video/bosque-corto.mp4", "poster": "img/svc-4.webp" },
+          { "type": "image", "src": "img/svc-4.webp" }
+        ],
+        "alt": "Recorridos educativos, avistamiento de aves y baños de bosque en Metapán",
+        "delay": ".24s",
+        "summary": "Explora más de 100 manzanas de bosque protegido en la Reserva de la Biosfera Trifinio Fraternidad mediante baños de bosque, avistamiento de aves y recorridos interpretativos prácticos para comprender y conservar la biodiversidad.",
+        "facts": [
+          "Más de 100 manzanas de bosque protegido",
+          "Baños de bosque, aves y educación ambiental",
+          "Para familias, centros educativos y universidades (con reserva)"
+        ]
       }
     ]
   },
