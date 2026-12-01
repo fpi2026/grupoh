@@ -4,22 +4,68 @@ const c = getContent(Astro.url.pathname);
 ---
 <div class="nums-wrap">
   <div class="nums" aria-label={c.stats.label} data-in="up">
-    {c.stats.items.map((n) => (<div><b data-count={n.value}>{n.value}</b><span>{n.label}</span></div>))}
+    {c.stats.items.map((n) => (
+      <div>
+        <b data-stat={n.value}>{n.value}</b>
+        <span>{n.label}</span>
+      </div>
+    ))}
   </div>
 </div>
 
+<script>
+  const stats = document.querySelectorAll<HTMLElement>("[data-stat]");
+  const animateStat = (el: HTMLElement) => {
+    const raw = (el.dataset.stat || "").trim();
+    const match = raw.match(/^([^\d.-]*)([\d.]+)(.*)$/);
+    if (!match) return;
+
+    const [, prefix, numStr, suffix] = match;
+    const target = parseFloat(numStr);
+    const decimals = (numStr.split(".")[1] || "").length;
+    const duration = 1200;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = (target * eased).toFixed(decimals);
+      el.textContent = `${prefix}${current}${suffix}`;
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = raw;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateStat(entry.target as HTMLElement);
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  stats.forEach((el) => io.observe(el));
+</script>
+
 <style is:global>
   /* Números: 4 datos con líneas divisorias */
-  .nums-wrap { padding-bottom: 120px; }
+  .nums-wrap { padding-bottom: 20px; }
   .nums { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 var(--pad); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .nums div { padding: 46px 10px; text-align: center; }
   .nums div + div { border-left: 1px solid var(--line); }
   .nums b { display: block; font: 400 58px/1 var(--display); color: var(--accent); }
   .nums span { display: block; margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
   @media (max-width: 860px) {
+    .nums-wrap { padding-bottom: 5px; }
     .nums { grid-template-columns: 1fr 1fr; }
     .nums div:nth-child(3) { border-left: 0; }
     .nums div:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .nums b { font-size: 44px; }
+    .nums b { font-size: 40px; }
   }
+   #projects { padding-top: 48px; }
 </style>

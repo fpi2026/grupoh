@@ -5,12 +5,12 @@
     "title": "Cabañas Alpinas El Limo — Mountain lodging in Metapán",
     "description": "Cabins in the mountains of Metapán, El Salvador, within the Trifinio Fraternidad Biosphere Reserve. Lodging, rural gastronomy, El Limo Geotourism Park and sustainable tourism."
   },
-"form": {
+  "form": {
     "access_key": "fk_ZbyBEasyYi9uKzvHsJaFGhMJ"
   },
   "header": {
     "lang_label": "ES",
-           "nav_left": [
+    "nav_left": [
       { "label": "About us", "href": "#about" },
       { "label": "Lodging", "href": "#projects" },
       { "label": "Experiences", "href": "#services" }
@@ -20,7 +20,6 @@
       { "label": "Air quality", "href": "#air" },
       { "label": "Contact", "href": "#contact" }
     ],
-  
     "lang_href": "/",
     "lang_title": "Ver este sitio en español",
     "theme_dark": "Switch to dark mode",
@@ -37,65 +36,69 @@
   },
   "projects": {
     "heading": "Lodging",
-    "lead": "Wake up among the mountains, listening to the birds and breathing fresh air. Alpine cabins, double rooms with private bathroom and a family cabin, for couples, families and groups. Swipe to see them all.",
+    "lead": "Wake up in the mountains, listening to birds and breathing fresh air. Alpine cabins, double rooms with private bath, and family cabins ideal for sharing with family and groups of friends. Swipe to see them all.",
     "items": [
       {
-        "title": "Alpine Cabins · 5 guests",
-        "image": "img/cat-1.webp",
-        "alt": "Wooden alpine cabin surrounded by forest"
+        "title": "Alpine Cabins",
+        "tag": "Cabañas Alpinas El Limo",
+        "detail": "2 cabins · 5 guests each · Surrounded by forest and mountain",
+        "image": "img/cabanas-poster.jpg",
+        "video": "video/cabanas.mp4"
       },
       {
-        "title": "Double rooms · private bathroom",
-        "image": "img/cat-2.webp",
-        "alt": "Wooden lodge building among the trees"
+        "title": "Amaris Alpine Cabin",
+        "tag": "Cabañas Alpinas El Limo",
+        "detail": "Easy access for sedans and minibuses · Up to 5 guests",
+        "image": "img/cat-2.webp"
       },
       {
-        "title": "Family Cabin · 10 beds",
-        "image": "img/cat-3.webp",
-        "alt": "Family on the lawn in front of the cabins"
+        "title": "Double Rooms & Family Cabin",
+        "tag": "Partner Lodging · Geoparque El Limo",
+        "detail": "4 double rooms (private bath) and family cabin (10 beds)",
+        "image": "img/cat-3.webp"
       }
     ]
   },
   "about": {
     "heading": "About us",
-    "title_html": "Rest in the mountains<br>and care for the forest",
+    "title_html": "Rest in the mountains and care for the forest",
     "image": "img/founder.webp",
     "alt": "Cabañas Alpinas El Limo in the forest of Metapán",
-    "body_html": "<p>We are a Salvadoran family business in the canton of El Limo, Metapán, within the Trifinio Fraternidad Biosphere Reserve. We offer lodging surrounded by vegetation, fresh air, tranquility and mountain scenery.</p><p>We offer more than a place to sleep: it is a chance to reconnect with nature and take part in a model of tourism that helps protect more than 100 manzanas of forest, water and biodiversity, and creates opportunities for rural families.</p><p>Our guests can complement their stay with a visit to El Limo Geotourism Park: waterfall, cloud forest and a museum of marine fossils from the Cretaceous.</p>",
+    "body_html": "<p>We are a Salvadoran tourism venture located in Cantón El Limo, Metapán, Santa Ana Norte, within the Trifinio Fraternidad Biosphere Reserve. We offer lodging surrounded by greenery, fresh air, and tranquility. Our mission is to provide authentic, safe, and comfortable lodging experiences in close contact with nature.</p><p>We strive to establish ourselves as a benchmark for sustainable and regenerative rural tourism in El Salvador. More than just a place to sleep, it is an opportunity to rest in the mountains and take part in a tourism model that helps conserve more than 100 manzanas of forest, water, and biodiversity, while creating opportunities for rural communities.</p><p>We are part of a family initiative linked to El Limo Geotourism Park, which has its own tourism offerings and commercial management—ideal for complementing your stay with environmental education and geological heritage.</p>",
     "sign_name": "Cabañas Alpinas El Limo,",
-    "sign_role": "Family-run business · Metapán",
-    "button": "Get in touch"
+    "sign_role": "Sustainable and regenerative rural tourism · Metapán",
+    "button": "Book your stay"
   },
   "services": {
     "heading": "Experiences",
     "more": "See more",
     "items": [
       {
-        "title_html": "El Limo<br>Waterfall",
-        "topic": "Geotourism Park visit",
-        "image": "img/svc-1.webp",
-        "alt": "El Limo Waterfall among rocks and vegetation",
-        "delay": "0s"
-      },
-      {
-        "title_html": "Paleontological<br>museum",
-        "topic": "Geotourism Park visit",
-        "image": "img/svc-2.webp",
-        "alt": "Marine fossils at the El Limo Geological and Paleontological Museum",
-        "delay": ".08s"
-      },
-      {
         "title_html": "From the farm<br>to your table",
         "topic": "Gastronomy",
         "image": "img/svc-3.webp",
-        "alt": "Traditional Salvadoran breakfast with local products",
+        "alt": "Traditional Salvadoran breakfast, free-range hen, tilapia, and local dairy products",
+        "delay": "0s"
+      },
+      {
+        "title_html": "El Limo Waterfall<br>& hiking",
+        "topic": "Geotourism Park visit",
+        "image": "img/svc-1.webp",
+        "alt": "Interpretive hike to El Limo Waterfall and birdwatching",
+        "delay": ".08s"
+      },
+      {
+        "title_html": "Geological &<br>Paleontological Museum",
+        "topic": "Geotourism Park visit",
+        "image": "img/svc-2.webp",
+        "alt": "Upper Cretaceous marine fossils: ammonites, rudists, bivalves, and gastropods",
         "delay": ".16s"
       },
       {
-        "title_html": "Cloud<br>forest",
+        "title_html": "Environmental education<br>& cloud forest",
         "topic": "Groups and educational visits",
         "image": "img/svc-4.webp",
-        "alt": "Mountain landscape in Metapán",
+        "alt": "Educational tours and forest bathing in Metapán",
         "delay": ".24s"
       }
     ]
@@ -104,31 +107,31 @@
     "label": "El Limo in numbers",
     "items": [
       {
-        "value": "100",
-        "label": "Manzanas of forest under conservation (or more)"
+        "value": "+100",
+        "label": "Manzanas of forest under conservation"
       },
       {
         "value": "2",
         "label": "Alpine cabins"
       },
       {
-        "value": "8",
-        "label": "Sustainable practices"
+        "value": "5",
+        "label": "Guests per alpine cabin"
       },
       {
-        "value": "3",
-        "label": "Trifinio countries"
+        "value": "3.5 h",
+        "label": "From San Salvador (reference)"
       }
     ]
   },
   "air": {
     "kicker": "Science and environmental monitoring",
-    "heading": "Air quality",
-    "lead": "At Cabañas Alpinas El Limo we have an air quality monitoring station, developed in collaboration with the University of El Salvador (UES) and AireSV. It lets you check the Air Quality Index, PM2.5 and PM10 particles and CO₂, according to the available measurements.",
+    "heading": "AIR QUALITY AT CABAÑAS ALPINAS EL LIMO",
+    "lead": "At Cabañas Alpinas El Limo we have an air quality monitoring station, developed in collaboration with the University of El Salvador (UES) and AireSV. It lets you check the Air Quality Index (AQI), PM2.5 and PM10 particles, and CO₂ levels, according to the available measurements.",
     "quote": "At El Limo, nature is also studied in order to understand and protect it.",
     "button": "View measurements on AireSV",
     "link": "https://airesv.esaapp.com/historial/METAPANLIMOHOSTAL",
-    "note": "Data can be checked in the AireSV app or on its website.",
+    "note": "Data can be checked via the station's QR code or directly on AireSV.",
     "badge_value": "Open data",
     "badge_label": "Check the measurements on AireSV",
     "metrics": [
@@ -320,32 +323,34 @@
     "label": "Message us on WhatsApp"
   },
   "special": {
-    "kicker": "Optional",
-    "heading": "Special services",
-    "lead": "Activities for those who want to reconnect with nature in a different way. They depend on the weather, guide availability and prior booking.",
-    "ask": "Ask about this activity",
-    "topic": "Geotourism Park visit",
+    "kicker": "Complementary activities",
+    "heading": "Scientific tourism & adventure",
+    "lead": "Experiences at El Limo Geotourism Park for students, universities, researchers, and nature lovers. All activities (as well as rural dining) are subject to weather conditions, trail difficulty, guide availability, and advance booking.",
+    "ask": "Check availability",
+    "topic": "Groups and educational visits",
     "items": [
       {
-        "tag": "Optional · 2 days",
-        "title": "Cloud forest hike",
+        "tag": "Education · Science",
+        "title": "Scientific tourism, camping & educational visits",
         "image": "img/caminata.webp",
-        "alt": "Group walking along a trail under the trees",
-        "text": "A two-day activity with an ascent of about 7 hours. Explore an ecosystem wrapped in mist, home to endemic flora and fauna, and discover the biodiversity of the biological corridor that links Guatemala, Honduras and El Salvador, within the Trifinio Fraternidad Biosphere Reserve.",
+        "alt": "Educational group on an interpretive cloud forest trail",
+        "text": "Geological and paleontological tours (Upper Cretaceous marine fossils), cloud forest hikes, forest bathing, birdwatching, and educational camps designed for schools, universities, and families within the Trifinio Fraternidad Biosphere Reserve.",
         "facts": [
-          "Duration: 2 days",
-          "Ascent: about 7 hours"
+          "Universities & students",
+          "Forest bathing & birdwatching",
+          "Advance booking required"
         ]
       },
       {
         "tag": "Optional · Adventure",
-        "title": "Waterfall rappelling",
+        "title": "Waterfall rappelling & mountain hikes",
         "image": "img/rapel.webp",
         "video": "video/rapel.mp4",
         "alt": "Person rappelling down a waterfall",
-        "text": "Descend the impressive rock walls of the waterfall, feeling the adrenaline as you get closer to the water.",
+        "text": "Descend the rock walls of the waterfall or take guided mountain hikes. Our \"From the farm to your table\" dining options (traditional breakfasts, free-range hen, tilapia, and local dairy) are also arranged by advance booking.",
         "facts": [
-          "Ask about requirements and availability"
+          "Subject to weather & guides",
+          "Dining by reservation"
         ]
       }
     ]
@@ -354,80 +359,81 @@
     "kicker": "Regenerative tourism",
     "heading": "Sustainability",
     "image": "img/sustain.webp",
-    "alt": "Solar panels being installed on a cabin roof",
-    "lead": "Sleeping in the mountains also means caring for the forest. These are the actions that show it.",
+    "alt": "Solar panels installed on a cabin roof",
+    "lead": "Our commitment to the planet is reflected in our actions. Sleeping in the mountains also means caring for the forest through demonstrable practices.",
     "air_link": "View measurements",
     "air_href": "#air",
     "practices": [
       {
-        "title": "Solar energy",
-        "text": "Photovoltaic panels, supported by the DINÁMICA II program, to rely less on conventional sources."
+        "title": "Solar photovoltaic energy",
+        "text": "Solar panels, supported by the DINÁMICA II program, to harness renewable energy and rely less on conventional electricity."
       },
       {
-        "title": "Wastewater treatment",
-        "text": "A biological septic tank (nanobiotic system) that treats the lodging's wastewater and lowers contamination risks."
+        "title": "Biological wastewater treatment",
+        "text": "A biological septic tank system (nanobiotic system) that treats lodging wastewater and lowers contamination risks."
       },
       {
-        "title": "Air quality",
-        "text": "A monitoring station developed with UES and AireSV.",
+        "title": "Air quality monitoring",
+        "text": "A monitoring station developed in collaboration with the University of El Salvador (UES) and AireSV.",
         "link": true
       },
       {
-        "title": "Composting",
-        "text": "We turn organic waste into compost and recover nutrients for the soil."
+        "title": "Organic composting",
+        "text": "We transform organic waste into compost to return nutrients to the soil and promote circular management."
       },
       {
-        "title": "Sorting and recycling",
-        "text": "We sort waste at the source and reuse materials wherever possible."
+        "title": "Waste sorting & recycling",
+        "text": "Source separation of waste, recovery of reusable materials, and environmental awareness."
       },
       {
-        "title": "Reuse and timber",
-        "text": "Upcycling and responsible use of wood from fallen trees for facilities and fixtures."
+        "title": "Reuse & timber",
+        "text": "Upcycling practices and responsible use of wood from fallen trees for fixtures and facilities."
       },
       {
-        "title": "Garden and local produce",
-        "text": "Food from our garden and farm activities, tied to the rural economy."
+        "title": "Garden & local produce",
+        "text": "Production and use of food from our garden and farm activities, connected to the rural economy."
       },
       {
-        "title": "Wind ventilation",
-        "text": "Wind-driven extractors that ventilate the kitchen using the breeze."
+        "title": "Ventilation & efficiency",
+        "text": "Wind-driven extractors that naturally ventilate our kitchen using the breeze."
       }
     ],
     "forest": {
       "image": "img/fauna.webp",
-      "alt": "Golden beetle on a hand",
+      "alt": "Biodiversity of the protected forest in El Limo",
       "kicker": "Conservation",
-      "title": "A forest we look after",
-      "text_1": "We help conserve more than 100 manzanas of natural land linked to the El Limo family project: mountain ecosystems, native vegetation, water sources and areas that matter for wildlife.",
-      "text_2": "Protecting the forest helps water soak into the ground, prevents soil erosion and keeps habitat for birds, mammals and insects.",
-      "fauna_title": "Wildlife protection",
-      "fauna_text": "We take part in the Wild Cat Protection Table (Mesa de Protección de Felinos). We protect their habitat and promote responsible coexistence with wildlife; we do not promise sightings during visits.",
+      "title": "Over 100 manzanas of protected forest",
+      "text_1": "The forest is not merely the scenery surrounding our cabins; it is the natural heritage we strive to conserve. We protect more than 100 manzanas linked to our family project within the buffer zone of the Trifinio Fraternidad Biosphere Reserve and the upper Lempa River watershed.",
+      "text_2": "Protecting the forest supports water infiltration and natural springs, prevents soil erosion, regulates the local climate, stores carbon, and maintains ecological connectivity for birds, mammals, and insects.",
+      "fauna_title": "Wild Feline Protection Roundtable",
+      "fauna_text": "We actively participate in the Wild Feline Protection Roundtable (Mesa de Protección de Felinos) to protect habitats and promote responsible coexistence with wildlife through environmental education. We care for their natural environment without promising sightings during visits.",
       "badges": [
         "Environmental Seal · NTS 13.11.14:25",
-        "National Tourism Registry · registration in progress"
+        "National Tourism Registry · application admitted for inspection",
+        "VAT Registered"
       ]
     }
   },
   "location": {
     "kicker": "Location",
     "heading": "How to get here",
-    "lead": "We are in the canton of El Limo, district of Metapán, Santa Ana Norte, within the Trifinio Fraternidad Biosphere Reserve.",
+    "lead": "We are located in Cantón El Limo, Metapán district, Santa Ana Norte municipality, El Salvador, within the Trifinio Fraternidad Biosphere Reserve.",
     "cards": [
       {
         "title": "Address",
-        "text": "Cantón El Limo, Metapán, Santa Ana Norte, El Salvador."
+        "text": "Cantón El Limo, Metapán district, Santa Ana Norte municipality, El Salvador."
       },
       {
         "title": "From San Salvador",
-        "text": "About 3.5 hours, depending on the route and road conditions."
+        "text": "Approximately 3.5 hours reference travel time, depending on the route and road conditions."
       },
       {
         "title": "Type of access",
-        "text": "Cabaña Alpina Amaris can be reached by sedan and minibus. Some experiences at the Geotourism Park require a 4x4 or walking the last stretch."
+        "text": "Cabaña Alpina Amaris offers easy access for sedans and minibuses. Other facilities or Geotourism Park experiences require 4x4 transport or walking the final stretch."
       },
       {
         "title": "Personalized directions",
-        "text": "When you book, we send you instructions for the unit you choose."
+        "text": "When you book, we send you specific instructions tailored to the accommodation unit you choose."
       }
     ],
     "map_embed": "https://www.google.com/maps?q=Caba%C3%B1as+Alpinas+El+Limo,+Metap%C3%A1n,+El+Salvador&output=embed",

@@ -10,6 +10,9 @@ const c = getContent(Astro.url.pathname);
 </section>
 
 <style is:global>
+/* Quita el espacio gigante entre Hospedaje y Experiencias */
+  #projects { padding-bottom: 24px !important; }
+  #services { padding-top: 24px !important; }
   /* Experiencias: 4 tarjetas; al pasar el mouse se ponen azul río */
   .svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 56px; padding: 0 var(--pad); }
   .svc a { display: block; }

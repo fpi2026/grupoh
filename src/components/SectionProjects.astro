@@ -6,23 +6,217 @@ const c = getContent(Astro.url.pathname);
   <h2 class="h2" id="projects-h" data-in="down">{c.projects.heading}</h2>
   <p class="lead" data-in="up">{c.projects.lead}</p>
   <div class="cats" data-cats>
-    {c.projects.items.map((p) => (<a class="cat ph" href="#contact" data-in="up"><img src={"/" + p.image} width="1200" height="800" alt={p.alt} loading="lazy" draggable="false"><span>{p.title}</span><em aria-hidden="true">→</em></a>))}
+    {c.projects.items.map((p) => (
+      <article class="cat ph" data-in="up">
+        <img src={"/" + p.image} width="1200" height="800" alt={p.title} loading="lazy" draggable="false">
+        {p.video && (
+          <video class="cat-video" src={"/" + p.video} poster={"/" + p.image} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        )}
+        {p.tag && <small class="cat-tag">{p.tag}</small>}
+        <span>{p.title}{p.detail && <b>{p.detail}</b>}</span>
+      </article>
+    ))}
   </div>
 </section>
 
+<script>
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. El video solo se reproduce mientras la tarjeta se ve en pantalla
+  const vids = document.querySelectorAll<HTMLVideoElement>(".cat-video");
+  if (vids.length && !calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) {
+          v.play().then(() => v.classList.add("on")).catch(() => {});
+        } else {
+          v.pause();
+          v.classList.remove("on");
+        }
+      });
+    }, { threshold: 0.6 });
+    vids.forEach((v) => io.observe(v));
+  }
+
+  // 2. Carrusel: arrastre con el mouse + avance automático
+  const track = document.querySelector<HTMLElement>("[data-cats]");
+  const cards = track ? Array.from(track.querySelectorAll<HTMLElement>(".cat")) : [];
+
+  if (track && cards.length) {
+    // Arrastre con clic izquierdo del mouse en escritorio
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let lastTouch = 0; // última vez que la persona tocó el carrusel
+
+    track.addEventListener("mousedown", (e) => {
+      isDown = true;
+      lastTouch = Date.now();
+      track.classList.add("drag");
+      startX = e.pageX;
+      startScroll = track.scrollLeft;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      lastTouch = Date.now();
+      track.classList.remove("drag");
+    });
+
+    track.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const dx = (e.pageX - startX) * 1.3;
+      track.scrollLeft = startScroll - dx;
+    });
+
+    // Avance automático (no se activa si la persona pidió reducir movimiento)
+    if (!calm && cards.length > 1) {
+      let hovering = false;
+      let visible = false;
+      let timer: number | undefined;
+
+      // Pausas: mouse encima, dedo o rueda sobre el carrusel
+      track.addEventListener("mouseenter", () => { hovering = true; });
+      track.addEventListener("mouseleave", () => { hovering = false; lastTouch = Date.now(); });
+      track.addEventListener("touchstart", () => { lastTouch = Date.now(); }, { passive: true });
+      track.addEventListener("touchmove", () => { lastTouch = Date.now(); }, { passive: true });
+      track.addEventListener("wheel", () => { lastTouch = Date.now(); }, { passive: true });
+
+      // Solo avanza mientras el carrusel se ve en pantalla
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+        }, { threshold: 0.3 }).observe(track);
+      } else {
+        visible = true;
+      }
+
+      const base = cards[0].offsetLeft;
+
+      // Índice de la tarjeta que se está viendo
+      const current = () => {
+        let best = 0;
+        let dist = Infinity;
+        cards.forEach((card, i) => {
+          const d = Math.abs(card.offsetLeft - base - track.scrollLeft);
+          if (d < dist) { dist = d; best = i; }
+        });
+        return best;
+      };
+
+      const next = () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll <= 4) return; // todas caben en pantalla: no hay nada que mover
+        const atEnd = track.scrollLeft >= maxScroll - 8;
+        const idx = current();
+        const target = atEnd || idx >= cards.length - 1 ? 0 : idx + 1;
+        const left = target === cards.length - 1
+          ? maxScroll
+          : Math.min(maxScroll, cards[target].offsetLeft - base);
+        track.scrollTo({ left, behavior: "smooth" });
+      };
+
+      const schedule = () => {
+        window.clearTimeout(timer);
+        // Si la tarjeta actual tiene video, se queda un poco más
+        const hasVideo = !!cards[current()]?.querySelector(".cat-video");
+        timer = window.setTimeout(tick, hasVideo ? 6500 : 4500);
+      };
+
+      const tick = () => {
+        const idle = Date.now() - lastTouch > 5000;
+        if (visible && !hovering && !isDown && idle && !document.hidden) next();
+        schedule();
+      };
+
+      schedule();
+    }
+  }
+</script>
+
 <style is:global>
-  /* Hospedaje: tarjetas en una fila que se desliza de lado */
-  .cats { display: flex; gap: 42px; margin-top: 56px; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; cursor: grab; }
+  /* Hospedaje: carrusel horizontal sin barra de scroll */
+  .cats {
+    display: flex;
+    gap: 32px;
+    margin-top: 56px;
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+    cursor: grab;
+  }
   .cats::-webkit-scrollbar { display: none; }
   .cats.drag { cursor: grabbing; scroll-snap-type: none; }
-  .cat { position: relative; flex: 0 0 min(620px, 80vw); aspect-ratio: 620 / 460; scroll-snap-align: start; }
-  .cat img { transition: transform 1.2s var(--ease); }
-  .cat:hover img { transform: scale(1.05); }
-  .cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 45%); }
-  .cat span { position: absolute; z-index: 1; left: 30px; bottom: 26px; font: 400 26px/1.2 var(--display); color: #fff; }
-  .cat em { position: absolute; z-index: 1; right: 30px; bottom: 30px; font-style: normal; color: var(--highlight); transition: transform .5s var(--ease); }
-  .cat:hover em { transform: translateX(6px); }
+
+  .cat {
+    position: relative;
+    flex: 0 0 min(460px, 75vw);
+    aspect-ratio: 4 / 3.3;
+    scroll-snap-align: start;
+    user-select: none;
+  }
+  .cat img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(16, 28, 21, .78) 0%, rgba(16, 28, 21, .18) 52%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  /* Video opcional: aparece sobre la foto cuando empieza a reproducirse */
+  .cat-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .6s ease;
+    pointer-events: none;
+  }
+  .cat-video.on { opacity: 1; }
+
+  /* Etiqueta arriba: distingue cabañas propias y hospedaje hermano */
+  .cat-tag {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    left: 24px;
+    padding: 6px 12px;
+    background: rgba(36, 69, 54, .88);
+    color: #F5F1E8;
+    font: 700 11px/1 var(--sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .cat span {
+    position: absolute;
+    z-index: 1;
+    left: 30px;
+    right: 30px;
+    bottom: 26px;
+    font: 400 26px/1.2 var(--display);
+    color: #fff;
+  }
+  .cat span b {
+    display: block;
+    margin-top: 8px;
+    font: 400 14px/1.5 var(--sans);
+    color: rgba(255, 255, 255, .88);
+  }
+
   @media (max-width: 860px) {
-    .cats { gap: 16px; }
+    .cats { gap: 16px; margin-top: 32px; }
+    .cat { flex-basis: 82vw; aspect-ratio: 3 / 4; }
+    .cat::after { background: linear-gradient(0deg, rgba(16, 28, 21, .82) 0%, rgba(16, 28, 21, .22) 48%, rgba(0, 0, 0, 0) 100%); }
+    .cat span { left: 20px; right: 20px; bottom: 20px; font-size: 21px; }
+    .cat span b { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
+    .cat-tag { top: 14px; left: 16px; font-size: 9.5px; padding: 5px 10px; }
   }
 </style>
