@@ -379,98 +379,102 @@
     "message": "Hello, I would like information and availability at Cabañas Alpinas El Limo.",
     "label": "Message us on WhatsApp"
   },
-  "special": {
+ "special": {
     "kicker": "Complementary activities",
-    "heading": "Scientific tourism & adventure",
-    "lead": "Experiences at El Limo Geotourism Park for students, universities, researchers, and nature lovers. All activities (as well as rural dining) are subject to weather conditions, trail difficulty, guide availability, and advance booking.",
+    "heading": "More experiences at the Park",
+    "lead": "Discover another way to experience the mountains at El Limo Geotourism Park: outdoor and hands-on learning activities designed for families, students, and nature lovers. To give you the best experience, we coordinate them by prior reservation depending on weather conditions and guide availability.",
     "ask": "Check availability",
     "topic": "Groups and educational visits",
     "items": [
       {
-        "tag": "Education · Science",
-        "title": "Scientific tourism, camping & educational visits",
+        "tag": "Education · Groups",
+        "title": "Camping & educational visits",
         "image": "img/caminata.webp",
-        "alt": "Educational group on an interpretive cloud forest trail",
-        "text": "Geological and paleontological tours (Upper Cretaceous marine fossils), cloud forest hikes, forest bathing, birdwatching, and educational camps designed for schools, universities, and families within the Trifinio Fraternidad Biosphere Reserve.",
+        "alt": "Educational group walking along trails in El Limo",
+        "text": "Scientific tourism, camping, and rural life experiences for schools, universities, and families in the Trifinio Fraternidad Biosphere Reserve.",
         "facts": [
-          "Universities & students",
-          "Forest bathing & birdwatching",
-          "Advance booking required"
+          "Rural life & environmental education",
+          "By prior reservation"
         ]
       },
       {
-        "tag": "Optional · Adventure",
-        "title": "Waterfall rappelling & mountain hikes",
+        "tag": "Guided activity",
+        "title": "Waterfall rappelling",
         "image": "img/rapel.webp",
         "video": "video/rapel.mp4",
         "alt": "Person rappelling down a waterfall",
-        "text": "Descend the rock walls of the waterfall or take guided mountain hikes. Our \"From the farm to your table\" dining options (traditional breakfasts, free-range hen, tilapia, and local dairy) are also arranged by advance booking.",
+        "text": "Guided descent down the rock walls of the waterfall. Ask about requirements and availability before your visit.",
         "facts": [
-          "Subject to weather & guides",
-          "Dining by reservation"
+          "Subject to weather and guides",
+          "By prior reservation"
         ]
       }
     ]
   },
-  "sustain": {
-    "kicker": "Regenerative tourism",
-    "heading": "Sustainability",
-    "image": "img/sustain.webp",
-    "alt": "Solar panels installed on a cabin roof",
-    "lead": "Our commitment to the planet is reflected in our actions. Sleeping in the mountains also means caring for the forest through demonstrable practices.",
-    "air_link": "View measurements",
-    "air_href": "#air",
-    "practices": [
-      {
-        "title": "Solar photovoltaic energy",
-        "text": "Solar panels, supported by the DINÁMICA II program, to harness renewable energy and rely less on conventional electricity."
-      },
-      {
-        "title": "Biological wastewater treatment",
-        "text": "A biological septic tank system (nanobiotic system) that treats lodging wastewater and lowers contamination risks."
-      },
-      {
-        "title": "Air quality monitoring",
-        "text": "A monitoring station developed in collaboration with the University of El Salvador (UES) and AireSV.",
-        "link": true
-      },
-      {
-        "title": "Organic composting",
-        "text": "We transform organic waste into compost to return nutrients to the soil and promote circular management."
-      },
-      {
-        "title": "Waste sorting & recycling",
-        "text": "Source separation of waste, recovery of reusable materials, and environmental awareness."
-      },
-      {
-        "title": "Reuse & timber",
-        "text": "Upcycling practices and responsible use of wood from fallen trees for fixtures and facilities."
-      },
-      {
-        "title": "Garden & local produce",
-        "text": "Production and use of food from our garden and farm activities, connected to the rural economy."
-      },
-      {
-        "title": "Ventilation & efficiency",
-        "text": "Wind-driven extractors that naturally ventilate our kitchen using the breeze."
-      }
-    ],
-    "forest": {
-      "image": "img/fauna.webp",
-      "alt": "Biodiversity of the protected forest in El Limo",
-      "kicker": "Conservation",
-      "title": "Over 100 manzanas of protected forest",
-      "text_1": "The forest is not merely the scenery surrounding our cabins; it is the natural heritage we strive to conserve. We protect more than 100 manzanas linked to our family project within the buffer zone of the Trifinio Fraternidad Biosphere Reserve and the upper Lempa River watershed.",
-      "text_2": "Protecting the forest supports water infiltration and natural springs, prevents soil erosion, regulates the local climate, stores carbon, and maintains ecological connectivity for birds, mammals, and insects.",
-      "fauna_title": "Wild Feline Protection Roundtable",
-      "fauna_text": "We actively participate in the Wild Feline Protection Roundtable (Mesa de Protección de Felinos) to protect habitats and promote responsible coexistence with wildlife through environmental education. We care for their natural environment without promising sightings during visits.",
-      "badges": [
-        "Environmental Seal · NTS 13.11.14:25",
-        "National Tourism Registry · application admitted for inspection",
-        "VAT Registered"
-      ]
+ "sustain": {
+  "kicker": "Regenerative tourism",
+  "heading": "Sustainability",
+  "image": "img/sustain.webp",
+  "alt": "Solar panels being installed on a cabin roof",
+  "lead": "Our commitment to the planet shows in our actions. Sleeping in the mountains also means caring for the forest through practices we can demonstrate.",
+  "air_link": "See measurements",
+  "air_href": "#air",
+  "gallery": [
+    { "image": "img/sust-poster.jpg", "video": "video/sostenibilidad.mp4", "alt": "Sustainability video at Cabañas Alpinas El Limo" },
+    { "image": "img/sust-1.webp", "alt": "Sustainable practice at Cabañas Alpinas El Limo" },
+    { "image": "img/sust-2.webp", "alt": "Sustainable practice at Cabañas Alpinas El Limo" },
+    { "image": "img/sust-3.webp", "alt": "Sustainable practice at Cabañas Alpinas El Limo" }
+  ],
+  "practices": [
+    {
+      "title": "Photovoltaic solar energy",
+      "text": "Solar panels, supported by the DINÁMICA II program, to harness renewable energy and reduce reliance on conventional electricity."
+    },
+    {
+      "title": "Biological water treatment",
+      "text": "A biological septic tank system (nanobiotic system) that treats the lodging's wastewater and lowers contamination risks."
+    },
+    {
+      "title": "Air quality monitoring",
+      "text": "A station developed in collaboration with the University of El Salvador (UES) and AireSV.",
+      "link": true
+    },
+    {
+      "title": "Organic composting",
+      "text": "We turn organic waste into compost to recover nutrients for the soil and encourage circular management."
+    },
+    {
+      "title": "Sorting and recycling",
+      "text": "Waste sorted at the source, reusable materials put to use, and environmental awareness."
+    },
+    {
+      "title": "Reuse and wood",
+      "text": "Upcycling and responsible use of wood from fallen trees for fixtures and facilities."
+    },
+    {
+      "title": "Garden and local produce",
+      "text": "Production and use of food from our garden and farming activities, linked to the rural economy."
+    },
+    {
+      "title": "Ventilation and efficiency",
+      "text": "Wind-driven extractors that naturally ventilate our kitchen using the wind."
     }
-  },
+  ],
+  "forest": {
+    "image": "img/fauna.webp",
+    "alt": "Golden beetle on a hand",
+    "kicker": "Conservation and compliance",
+    "title": "Over 100 manzanas under conservation",
+    "text_1": "The forest is not simply the landscape surrounding our cabins; it is the natural heritage we seek to conserve. We help conserve more than 100 manzanas of natural land linked to the El Limo family project, with mountain ecosystems, native vegetation, water sources and key spaces for wildlife, in the area of influence of the Trifinio Fraternidad Biosphere Reserve and the upper basin of the Lempa River.",
+    "text_2": "Protecting it supports water infiltration and the conservation of springs and streams, protects soils from erosion, regulates the local climate, stores carbon, maintains ecological connectivity for birds, mammals and insects, and safeguards the natural landscape for future generations.",
+    "fauna_title": "Wild Cat Protection Roundtable",
+    "fauna_text": "We take part in the Wild Cat Protection Roundtable (Mesa de Protección de Felinos), recognizing that wild felines play important ecological roles and that their conservation depends on keeping ecosystems healthy and reducing human threats. We promote awareness and responsible coexistence with wildlife, without promising wildlife sightings during visits.",
+    "badges": [
+      "Environmental Seal · Standard NTS 13.11.14:25",
+      "National Tourism Registry · application admitted for inspection"
+    ]
+  }
+},
   "location": {
     "kicker": "Location",
     "heading": "How to get here",

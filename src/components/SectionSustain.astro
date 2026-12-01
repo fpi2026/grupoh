@@ -3,14 +3,24 @@ import { getContent } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.sustain;
 const f = s.forest;
+// Carrusel de abajo: el video y las fotos de "gallery".
+// Si no hay gallery, se muestra la foto del bosque como antes.
+type Slide = { image?: string; video?: string; alt?: string };
+const gallery: Slide[] = (s as any).gallery ?? [];
+const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt }];
 ---
 <section class="sus" id="sustain" aria-labelledby="sustain-h">
+  <div class="sus-head" data-in="down">
+    <p class="caps sus-kicker">{s.kicker}</p>
+    <h2 class="h2 sus-title" id="sustain-h">{s.heading}</h2>
+    <p class="sus-lead">{s.lead}</p>
+  </div>
+
   <div class="sus-top">
-    <div class="ph sus-img" data-in="right"><img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy"></div>
+    <div class="ph sus-img" data-in="right">
+      <img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy">
+    </div>
     <div class="sus-txt" data-in="left">
-      <p class="caps sus-kicker">{s.kicker}</p>
-      <h2 class="h2 sus-title" id="sustain-h">{s.heading}</h2>
-      <p class="sus-lead">{s.lead}</p>
       <ol class="sus-list">
         {s.practices.map((p) => (
           <li>
@@ -32,39 +42,230 @@ const f = s.forest;
       <p>{f.fauna_text}</p>
       <ul class="sus-badges">{f.badges.map((b) => (<li>{b}</li>))}</ul>
     </div>
-    <div class="ph sus-fimg" data-in="left"><img src={"/" + f.image} width="800" height="1000" alt={f.alt} loading="lazy"></div>
+    <div class="ph sus-fimg" data-in="left">
+      <div class="sl-track" data-sl>
+        {slides.map((it, i) => (
+          <div class={"sl-slide" + (i === 0 ? " active" : "")}>
+            {it.image && <img src={"/" + it.image} width="800" height="1000" alt={it.alt || ""} loading="eager" draggable="false">}
+            {it.video && (
+              <video class="sl-video" src={"/" + it.video} poster={it.image ? "/" + it.image : undefined} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
+<script>
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-sl]").forEach((track) => {
+    const slides = Array.from(track.querySelectorAll<HTMLElement>(".sl-slide"));
+    if (slides.length < 2) return; // con una sola foto no hay carrusel
+
+    let idx = 0;
+    let visible = false;
+    let hovering = false;
+    let timer: number | undefined;
+
+    // Muestra la diapositiva n; el video solo corre mientras está a la vista
+    const show = (n: number) => {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((sl, i) => {
+        const on = i === idx;
+        sl.classList.toggle("active", on);
+        const v = sl.querySelector<HTMLVideoElement>(".sl-video");
+        if (v) {
+          if (on && visible && !calm) v.play().catch(() => {});
+          else v.pause();
+        }
+      });
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const hasVideo = !!slides[idx].querySelector(".sl-video");
+      timer = window.setTimeout(() => {
+        if (visible && !hovering && !document.hidden) show(idx + 1);
+        schedule();
+      }, hasVideo ? 4500 : 4500);
+    };
+
+    // Solo se mueve (y el video solo corre) mientras la sección se ve
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        show(idx);
+      }, { threshold: 0.3 }).observe(track);
+    } else {
+      visible = true;
+    }
+
+    track.addEventListener("mouseenter", () => { hovering = true; });
+    track.addEventListener("mouseleave", () => { hovering = false; });
+
+    // Deslizar con el dedo o el mouse para cambiar de foto
+    let startX = 0;
+    let down = false;
+    track.addEventListener("pointerdown", (e) => { down = true; startX = e.clientX; });
+    window.addEventListener("pointerup", (e) => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) {
+        show(dx < 0 ? idx + 1 : idx - 1);
+        schedule();
+      }
+    });
+
+    schedule();
+  });
+</script>
+
 <style is:global>
-  /* Sostenibilidad: foto + lista de prácticas, y bloque de conservación */
-  .sus-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 70px; align-items: start; padding: 0 calc(var(--pad) + 80px); }
-  .sus-img { aspect-ratio: 4 / 5; position: sticky; top: calc(var(--head) + 24px); }
-  .sus-kicker { color: var(--detail); }
-  .sus-title { margin-top: 10px; text-align: left; }
-  .sus-lead { max-width: 52ch; margin-top: 20px; color: var(--ink); }
-  .sus-list { list-style: none; counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; margin-top: 38px; }
-  .sus-list li { counter-increment: p; padding-top: 16px; border-top: 1px solid var(--line); }
-  .sus-list b { display: block; font: 400 21px/1.2 var(--display); color: var(--accent); }
-  .sus-list b::before { content: counter(p, decimal-leading-zero) "  "; font: 700 12px/1 var(--sans); letter-spacing: .14em; color: var(--water); }
-  .sus-list span { display: block; margin-top: 8px; font-size: 15px; color: var(--dim); }
-  .sus-list a { color: var(--water); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .sus-forest { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 70px; align-items: center; margin-top: 110px; padding: 0 calc(var(--pad) + 80px); }
+/* Junta Sostenibilidad con Calidad del Aire */
+  #sustain { padding-bottom: 40px !important; }
+  #air { padding-top: 40px !important; }
+  /* Encabezado centrado arriba de lado a lado */
+  /* Reduce el espacio vertical entre Actividades complementarias y Sostenibilidad */
+  #special { padding-bottom: 34px !important; }
+  #sustain { padding-top: 34px !important; }
+  .sus-head {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    text-align: center;
+  }
+  .sus-head .sus-kicker {
+    display: block;
+    color: var(--detail);
+  }
+  .sus-head .sus-title {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .sus-head .sus-lead {
+    display: block;
+    width: 100%;
+    max-width: 58ch;
+    margin: 18px auto 0;
+    color: var(--ink);
+  }
+
+  /* Bloque inferior: foto a la izquierda + 8 prácticas a la derecha */
+  .sus-top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 70px;
+    align-items: start;
+    margin-top: 56px;
+    padding: 0 calc(var(--pad) + 80px);
+  }
+  .sus-img {
+    aspect-ratio: 4 / 5;
+    position: sticky;
+    top: calc(var(--head) + 24px);
+  }
+
+  .sus-list {
+    list-style: none;
+    counter-reset: p;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 32px;
+    margin: 0;
+    padding: 0;
+  }
+  .sus-list li {
+    counter-increment: p;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .sus-list b {
+    display: block;
+    font: 400 21px/1.2 var(--display);
+    color: var(--accent);
+  }
+  .sus-list b::before {
+    content: counter(p, decimal-leading-zero) "  ";
+    font: 700 12px/1 var(--sans);
+    letter-spacing: .14em;
+    color: var(--water);
+  }
+  .sus-list span {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--dim);
+  }
+  .sus-list a {
+    color: var(--water);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  /* Bloque de conservación y Mesa de Felinos */
+
+  .sus-forest {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 70px;
+    align-items: center;
+    margin-top: 80px;
+    padding: 0 calc(var(--pad) + 80px);
+  }
   .sus-fimg { aspect-ratio: 4 / 5; }
-  .sus-ftxt h3 { margin-top: 10px; font: 400 40px/1.15 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
+
+  /* Carrusel con desvanecido dentro de la foto de conservación */
+  .sl-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .sl-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .9s ease;
+    pointer-events: none;
+    user-select: none;
+  }
+  .sl-slide.active { opacity: 1; }
+  .sl-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sl-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .sus-ftxt h3 { margin-top: 10px; font: 400 25px/1.15 var(--display); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
   .sus-ftxt p { max-width: 52ch; margin-top: 18px; color: var(--ink); }
   .sus-ftxt h4 { margin-top: 34px; font: 400 24px/1.2 var(--display); color: var(--accent); }
-  .sus-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .sus-badges { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding: 0; }
   .sus-badges li { padding: 8px 16px; border: 1px solid var(--detail); border-radius: 999px; font-size: 13px; color: var(--dim); }
+
   @media (max-width: 1100px) {
     .sus-top, .sus-forest { padding: 0 var(--pad); gap: 44px; }
   }
   @media (max-width: 860px) {
-    .sus-top, .sus-forest { grid-template-columns: 1fr; }
+    .sus-top, .sus-forest { grid-template-columns: 1fr; margin-top: 36px; gap: 32px; }
     .sus-img { position: static; }
     .sus-list { grid-template-columns: 1fr; }
-    .sus-forest { margin-top: 70px; }
-    .sus-forest .sus-fimg { order: -1; }
-    .sus-ftxt h3 { font-size: 32px; }
+    .sus-forest { margin-top: 56px; }
+    .sus-forest .sus-fmedia { order: -1; }
+    .sus-ftxt h3 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sl-slide { transition: none; }
   }
 </style>

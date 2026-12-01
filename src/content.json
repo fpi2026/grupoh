@@ -377,98 +377,102 @@
     "message": "Hola, quisiera información y disponibilidad en Cabañas Alpinas El Limo.",
     "label": "Escríbenos por WhatsApp"
   },
-  "special": {
+ "special": {
     "kicker": "Actividades complementarias",
-    "heading": "Turismo científico y aventura",
-    "lead": "Experiencias en el Parque Geoturístico El Limo para estudiantes, universidades, investigadores y amantes de la naturaleza. Todas las actividades (así como la gastronomía rural) están sujetas a condiciones climáticas, dificultad del recorrido, disponibilidad de guías y reservación previa.",
+    "heading": "Más experiencias en el Parque",
+    "lead": "Descubre otra forma de vivir la montaña en el Parque Geoturístico El Limo: actividades al aire libre y de aprendizaje diseñadas para familias, estudiantes y amantes de la naturaleza. Para brindarte la mejor experiencia, las coordinamos con reservación previa según el clima y la disponibilidad de nuestros guías.",
     "ask": "Consultar disponibilidad",
     "topic": "Grupos y visitas educativas",
     "items": [
       {
-        "tag": "Educación · Ciencia",
-        "title": "Turismo científico, campamentos y visitas educativas",
+        "tag": "Educación · Grupos",
+        "title": "Campamentos y visitas educativas",
         "image": "img/caminata.webp",
-        "alt": "Grupo educativo en sendero interpretativo del bosque nebuloso",
-        "text": "Recorridos geológicos y paleontológicos (fósiles marinos del Cretácico Superior), caminatas al bosque nebuloso, baños de bosque, observación de aves y campamentos educativos diseñados para centros educativos, universidades y familias en la Reserva de la Biosfera Trifinio Fraternidad.",
+        "alt": "Grupo educativo recorriendo senderos en El Limo",
+        "text": "Turismo científico, campamentos y experiencias de vida rural para colegios, universidades y familias en la Reserva de la Biosfera Trifinio Fraternidad.",
         "facts": [
-          "Universidades y estudiantes",
-          "Baños de bosque y avistamiento de aves",
+          "Vida rural y educación ambiental",
           "Con reservación previa"
         ]
       },
       {
-        "tag": "Opcional · Aventura",
-        "title": "Rapel en cascada y recorridos de montaña",
+        "tag": "Actividad guiada",
+        "title": "Rapel en cascada",
         "image": "img/rapel.webp",
         "video": "video/rapel.mp4",
         "alt": "Persona descendiendo en rapel por una cascada",
-        "text": "Desciende por las paredes de roca de la cascada o realiza caminatas de montaña guiadas. Nuestras opciones de alimentación «De la granja a tu mesa» (desayunos típicos, gallina india, tilapia y lácteos) también se coordinan mediante reservación.",
+        "text": "Descenso guiado por las paredes de roca de la cascada. Consulta requisitos y disponibilidad antes de tu visita.",
         "facts": [
           "Sujeto a clima y guías",
-          "Gastronomía bajo reservación"
+          "Con reservación previa"
         ]
       }
     ]
   },
-  "sustain": {
-    "kicker": "Turismo regenerativo",
-    "heading": "Sostenibilidad",
-    "image": "img/sustain.webp",
-    "alt": "Instalación de paneles solares en el techo de una cabaña",
-    "lead": "Nuestro compromiso con el planeta se refleja en nuestras acciones. Dormir en la montaña también es cuidar el bosque con prácticas demostrables.",
-    "air_link": "Ver mediciones",
-    "air_href": "#air",
-    "practices": [
-      {
-        "title": "Energía solar fotovoltaica",
-        "text": "Paneles solares, con apoyo del programa DINÁMICA II, para aprovechar energías renovables y reducir la dependencia eléctrica convencional."
-      },
-      {
-        "title": "Tratamiento biológico de aguas",
-        "text": "Sistema de fosa séptica biológica (sistema nanobiótico) que trata las aguas residuales del hospedaje y disminuye riesgos de contaminación."
-      },
-      {
-        "title": "Monitoreo de calidad del aire",
-        "text": "Estación desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV.",
-        "link": true
-      },
-      {
-        "title": "Compostaje orgánico",
-        "text": "Transformamos residuos orgánicos en compost para recuperar nutrientes para el suelo y fomentar una gestión circular."
-      },
-      {
-        "title": "Separación y reciclaje",
-        "text": "Clasificación de residuos desde su origen, aprovechamiento de materiales reutilizables y sensibilización ambiental."
-      },
-      {
-        "title": "Reutilización y madera",
-        "text": "Prácticas de upcycling y aprovechamiento responsable de madera de árboles caídos para elementos e instalaciones."
-      },
-      {
-        "title": "Huerta y producción local",
-        "text": "Producción y uso de alimentos de nuestra huerta y actividades agropecuarias vinculados con la economía rural."
-      },
-      {
-        "title": "Ventilación y eficiencia",
-        "text": "Extractores eólicos que aprovechan el viento para ventilar nuestra cocina de forma natural."
-      }
-    ],
-    "forest": {
-      "image": "img/fauna.webp",
-      "alt": "Biodiversidad del bosque protegido en El Limo",
-      "kicker": "Conservación",
-      "title": "Más de 100 manzanas de bosque protegido",
-      "text_1": "El bosque no es simplemente el paisaje que rodea nuestras cabañas; es el patrimonio natural que buscamos conservar. Protegemos más de 100 manzanas vinculadas al proyecto familiar en la zona de influencia de la Reserva de la Biosfera Trifinio Fraternidad y la cuenca alta del río Lempa.",
-      "text_2": "Su conservación favorece la infiltración de agua y nacimientos, evita la erosión del suelo, regula el clima local, almacena carbono y mantiene la conectividad ecológica para aves, mamíferos e insectos.",
-      "fauna_title": "Mesa de Protección de Felinos",
-      "fauna_text": "Participamos activamente en la Mesa de Protección de Felinos para proteger su hábitat y promover la convivencia responsable con la vida silvestre mediante educación ambiental. Cuidamos su entorno natural sin prometer avistamientos durante las visitas.",
-      "badges": [
-        "Sello Ambiental · NTS 13.11.14:25",
-        "Registro Nacional de Turismo · solicitud admitida para inspección",
-        "Registro de IVA"
-      ]
+"sustain": {
+  "kicker": "Turismo regenerativo",
+  "heading": "Sostenibilidad",
+  "image": "img/sustain.webp",
+  "alt": "Instalación de paneles solares en el techo de una cabaña",
+  "lead": "Nuestro compromiso con el planeta se refleja en nuestras acciones. Dormir en la montaña también es cuidar el bosque con prácticas demostrables.",
+  "air_link": "Ver mediciones",
+  "air_href": "#air",
+  "gallery": [
+    { "image": "img/sust-poster.jpg", "video": "video/sostenibilidad.mp4", "alt": "Video de sostenibilidad en Cabañas Alpinas El Limo" },
+    { "image": "img/sust-1.webp", "alt": "Práctica sostenible en Cabañas Alpinas El Limo" },
+    { "image": "img/sust-2.webp", "alt": "Práctica sostenible en Cabañas Alpinas El Limo" },
+    { "image": "img/sust-3.webp", "alt": "Práctica sostenible en Cabañas Alpinas El Limo" }
+  ],
+  "practices": [
+    {
+      "title": "Energía solar fotovoltaica",
+      "text": "Paneles solares, con apoyo del programa DINÁMICA II, para aprovechar energías renovables y reducir la dependencia eléctrica convencional."
+    },
+    {
+      "title": "Tratamiento biológico de aguas",
+      "text": "Sistema de fosa séptica biológica (sistema nanobiótico) que trata las aguas residuales del hospedaje y disminuye riesgos de contaminación."
+    },
+    {
+      "title": "Monitoreo de calidad del aire",
+      "text": "Estación desarrollada en colaboración con la Universidad de El Salvador (UES) y AireSV.",
+      "link": true
+    },
+    {
+      "title": "Compostaje orgánico",
+      "text": "Transformamos residuos orgánicos en compost para recuperar nutrientes para el suelo y fomentar una gestión circular."
+    },
+    {
+      "title": "Separación y reciclaje",
+      "text": "Clasificación de residuos desde su origen, aprovechamiento de materiales reutilizables y sensibilización ambiental."
+    },
+    {
+      "title": "Reutilización y madera",
+      "text": "Prácticas de upcycling y aprovechamiento responsable de madera de árboles caídos para elementos e instalaciones."
+    },
+    {
+      "title": "Huerta y producción local",
+      "text": "Producción y uso de alimentos de nuestra huerta y actividades agropecuarias vinculados con la economía rural."
+    },
+    {
+      "title": "Ventilación y eficiencia",
+      "text": "Extractores eólicos que aprovechan el viento para ventilar nuestra cocina de forma natural."
     }
-  },
+  ],
+  "forest": {
+    "image": "img/fauna.webp",
+    "alt": "Escarabajo dorado sobre una mano",
+    "kicker": "Conservación y cumplimiento",
+    "title": "Más de 100 manzanas en conservación",
+    "text_1": "El bosque no es simplemente el paisaje que rodea nuestras cabañas; es el patrimonio natural que buscamos conservar. Contribuimos a conservar más de 100 manzanas de territorio natural vinculadas al proyecto familiar El Limo, con ecosistemas de montaña, vegetación nativa, fuentes de agua y espacios clave para la fauna silvestre, en la zona de influencia de la Reserva de la Biosfera Trifinio Fraternidad y la cuenca alta del río Lempa.",
+    "text_2": "Su protección favorece la infiltración de agua y la conservación de nacimientos y quebradas, protege los suelos frente a la erosión, regula el clima local, almacena carbono, mantiene la conectividad ecológica para aves, mamíferos e insectos y resguarda el paisaje natural para las futuras generaciones.",
+    "fauna_title": "Mesa de Protección de Felinos",
+    "fauna_text": "Participamos en la Mesa de Protección de Felinos reconociendo que los felinos silvestres cumplen funciones ecológicas importantes y que su conservación depende de mantener ecosistemas saludables y reducir las amenazas humanas. Promovemos la sensibilización y la convivencia responsable con la vida silvestre, sin prometer avistamientos durante las visitas.",
+    "badges": [
+      "Sello Ambiental · Norma NTS 13.11.14:25",
+      "Registro Nacional de Turismo · solicitud admitida para inspección"
+    ]
+  }
+},
   "location": {
     "kicker": "Ubicación",
     "heading": "Cómo llegar",
