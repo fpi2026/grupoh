@@ -1,10 +1,9 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.sustain;
 const f = s.forest;
-// Carrusel de abajo: el video y las fotos de "gallery".
-// Si no hay gallery, se muestra la foto del bosque como antes.
+
 type Slide = { image?: string; video?: string; alt?: string };
 const gallery: Slide[] = (s as any).gallery ?? [];
 const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt }];
@@ -18,7 +17,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
 
   <div class="sus-top">
     <div class="ph sus-img" data-in="right">
-      <img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy">
+      <img src={url(s.image)} width="800" height="1000" alt={s.alt} loading="lazy">
     </div>
     <div class="sus-txt" data-in="left">
       <ol class="sus-list">
@@ -46,9 +45,9 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       <div class="sl-track" data-sl>
         {slides.map((it, i) => (
           <div class={"sl-slide" + (i === 0 ? " active" : "")}>
-            {it.image && <img src={"/" + it.image} width="800" height="1000" alt={it.alt || ""} loading="eager" draggable="false">}
+            {it.image && <img src={url(it.image)} width="800" height="1000" alt={it.alt || ""} loading="eager" draggable="false">}
             {it.video && (
-              <video class="sl-video" src={"/" + it.video} poster={it.image ? "/" + it.image : undefined} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+              <video class="sl-video" src={url(it.video)} poster={it.image ? url(it.image) : undefined} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
             )}
           </div>
         ))}
@@ -62,14 +61,12 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
 
   document.querySelectorAll<HTMLElement>("[data-sl]").forEach((track) => {
     const slides = Array.from(track.querySelectorAll<HTMLElement>(".sl-slide"));
-    if (slides.length < 2) return; // con una sola foto no hay carrusel
+    if (slides.length < 2) return;
 
     let idx = 0;
     let visible = false;
-    let hovering = false;
     let timer: number | undefined;
 
-    // Muestra la diapositiva n; el video solo corre mientras está a la vista
     const show = (n: number) => {
       idx = (n + slides.length) % slides.length;
       slides.forEach((sl, i) => {
@@ -92,7 +89,6 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       }, hasVideo ? 4000 : 4500);
     };
 
-    // Solo se mueve (y el video solo corre) mientras la sección se ve
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
@@ -102,10 +98,6 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       visible = true;
     }
 
-    track.addEventListener("mouseenter", () => { hovering = true; });
-    track.addEventListener("mouseleave", () => { hovering = false; });
-
-    // Deslizar con el dedo o el mouse para cambiar de foto
     let startX = 0;
     let down = false;
     track.addEventListener("pointerdown", (e) => { down = true; startX = e.clientX; });
@@ -124,13 +116,15 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
 </script>
 
 <style is:global>
-/* Junta Sostenibilidad con Calidad del Aire */
-  #sustain { padding-bottom: 34px !important; }
-  #air { padding-top: 34px !important; }
-  /* Encabezado centrado arriba de lado a lado */
-  /* Reduce el espacio vertical entre Actividades complementarias y Sostenibilidad */
+  /* Reduce el espacio vertical entre secciones adyacentes */
   #special { padding-bottom: 34px !important; }
-  #sustain { padding-top: 34px !important; }
+  #sustain {
+    padding-top: 34px !important;
+    padding-bottom: 34px !important;
+  }
+  #air { padding-top: 34px !important; }
+
+  /* Encabezado centrado arriba de lado a lado */
   .sus-head {
     display: block;
     width: 100%;
@@ -156,7 +150,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
     color: var(--ink);
   }
 
-  /* Bloque inferior: foto a la izquierda + 8 prácticas a la derecha */
+  /* Bloque superior: foto a la izquierda + 8 prácticas a la derecha */
   .sus-top {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -209,8 +203,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
     white-space: nowrap;
   }
 
-  /* Bloque de conservación y Mesa de Felinos */
-
+  /* Bloque inferior: conservación y Mesa de Protección de Felinos */
   .sus-forest {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -221,7 +214,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
   }
   .sus-fimg { aspect-ratio: 4 / 5; }
 
-  /* Carrusel con desvanecido dentro de la foto de conservación */
+  /* Carrusel con desvanecido dentro de la galería de conservación */
   .sl-track {
     position: relative;
     width: 100%;
@@ -262,7 +255,6 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
     .sus-img { position: static; }
     .sus-list { grid-template-columns: 1fr; }
     .sus-forest { margin-top: 56px; }
-    .sus-forest .sus-fmedia { order: -1; }
     .sus-ftxt h3 { font-size: 23px; }
   }
   @media (prefers-reduced-motion: reduce) {
