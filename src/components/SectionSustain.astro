@@ -1,12 +1,12 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.sustain;
 const f = s.forest;
 ---
 <section class="sus" id="sustain" aria-labelledby="sustain-h">
   <div class="sus-top">
-    <div class="ph sus-img" data-in="right"><img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy"></div>
+    <div class="ph sus-img" data-in="right"><img src={url(s.image)} width="800" height="1000" alt={s.alt} loading="lazy"></div>
     <div class="sus-txt" data-in="left">
       <p class="caps sus-kicker">{s.kicker}</p>
       <h2 class="h2 sus-title" id="sustain-h">{s.heading}</h2>
@@ -32,7 +32,7 @@ const f = s.forest;
       <p>{f.fauna_text}</p>
       <ul class="sus-badges">{f.badges.map((b) => (<li>{b}</li>))}</ul>
     </div>
-    <div class="ph sus-fimg" data-in="left"><img src={"/" + f.image} width="800" height="1000" alt={f.alt} loading="lazy"></div>
+    <div class="ph sus-fimg" data-in="left"><img src={url(f.image)} width="800" height="1000" alt={f.alt} loading="lazy"></div>
   </div>
 </section>
 

@@ -1,10 +1,10 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 ---
 <section class="hero hero-video" data-hero>
-  <video class="hero-bg" muted loop playsinline preload="auto" poster="/img/portada.jpg" aria-hidden="true" data-hero-video>
-    <source src="/video/portada.mp4" type="video/mp4" />
+  <video class="hero-bg" muted loop playsinline preload="auto" poster={url("img/portada.jpg")} aria-hidden="true" data-hero-video>
+    <source src={url("video/portada.mp4")} type="video/mp4" />
   </video>
   <div class="hero-shade" aria-hidden="true"></div>
 
@@ -26,8 +26,8 @@ const c = getContent(Astro.url.pathname);
   <button type="button" class="video-close" aria-label={c.hero.close} data-video-close>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
-  <video controls playsinline preload="none" poster="/img/portada.jpg" data-video-full>
-    <source src="/video/completo.mp4?v=2" type="video/mp4" />
+  <video controls playsinline preload="none" poster={url("img/portada.jpg")} data-video-full>
+    <source src={url("video/completo.mp4?v=2")} type="video/mp4" />
   </video>
 </dialog>
 
