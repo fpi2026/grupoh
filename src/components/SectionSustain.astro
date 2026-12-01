@@ -87,7 +87,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       window.clearTimeout(timer);
       const hasVideo = !!slides[idx].querySelector(".sl-video");
       timer = window.setTimeout(() => {
-        if (visible && !hovering && !document.hidden) show(idx + 1);
+        if (visible && !document.hidden) show(idx + 1);
         schedule();
       }, hasVideo ? 4000 : 4500);
     };
