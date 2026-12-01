@@ -1,5 +1,5 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.sustain;
 const f = s.forest;
@@ -17,9 +17,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
   </div>
 
   <div class="sus-top">
-    <div class="ph sus-img" data-in="right">
-      <img src={"/" + s.image} width="800" height="1000" alt={s.alt} loading="lazy">
-    </div>
+    <div class="ph sus-img" data-in="right"><img src={url(s.image)} width="800" height="1000" alt={s.alt} loading="lazy"></div>
     <div class="sus-txt" data-in="left">
       <ol class="sus-list">
         {s.practices.map((p) => (
@@ -42,18 +40,7 @@ const slides: Slide[] = gallery.length ? gallery : [{ image: s.image, alt: s.alt
       <p>{f.fauna_text}</p>
       <ul class="sus-badges">{f.badges.map((b) => (<li>{b}</li>))}</ul>
     </div>
-    <div class="ph sus-fimg" data-in="left">
-      <div class="sl-track" data-sl>
-        {slides.map((it, i) => (
-          <div class={"sl-slide" + (i === 0 ? " active" : "")}>
-            {it.image && <img src={"/" + it.image} width="800" height="1000" alt={it.alt || ""} loading="eager" draggable="false">}
-            {it.video && (
-              <video class="sl-video" src={"/" + it.video} poster={it.image ? "/" + it.image : undefined} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+    <div class="ph sus-fimg" data-in="left"><img src={"/" + f.image} width="800" height="1000" alt={f.alt} loading="lazy"></div>
   </div>
 </section>
 

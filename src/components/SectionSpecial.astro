@@ -1,5 +1,5 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 const s = c.special;
 ---
@@ -12,8 +12,8 @@ const s = c.special;
       <article class="spc-card" data-in="up">
         <div class="ph spc-ph">
           {it.video
-            ? <video muted loop playsinline preload="metadata" poster={"/" + it.image} aria-label={it.alt} data-spc-video><source src={"/" + it.video} type="video/mp4" /></video>
-            : <img src={"/" + it.image} width="800" height="1000" alt={it.alt} loading="lazy" />}
+            ? <video muted loop playsinline preload="metadata" poster={url(it.image)} aria-label={it.alt} data-spc-video><source src={url(it.video)} type="video/mp4" /></video>
+            : <img src={url(it.image)} width="800" height="1000" alt={it.alt} loading="lazy" />}
           <span class="spc-tag">{it.tag}</span>
         </div>
         <h3>{it.title}</h3>

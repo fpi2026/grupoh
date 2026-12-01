@@ -1,5 +1,5 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 ---
 <section id="projects" aria-labelledby="projects-h">
@@ -8,9 +8,9 @@ const c = getContent(Astro.url.pathname);
   <div class="cats" data-cats>
     {c.projects.items.map((p) => (
       <article class="cat ph" data-in="up">
-        <img src={"/" + p.image} width="1200" height="800" alt={p.title} loading="lazy" draggable="false">
+        <img src={url(p.image)} width="1200" height="800" alt={p.title} loading="lazy" draggable="false">
         {p.video && (
-          <video class="cat-video" src={"/" + p.video} poster={"/" + p.image} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <video class="cat-video" src={url(p.video)} poster={url(p.image)} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         )}
         {p.tag && <small class="cat-tag">{p.tag}</small>}
         <span>{p.title}{p.detail && <b>{p.detail}</b>}</span>
