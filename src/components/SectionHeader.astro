@@ -1,5 +1,5 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 ---
 <header id="top-bar">
@@ -17,7 +17,7 @@ const c = getContent(Astro.url.pathname);
       </button>
     </nav>
     <div class="tools">
-      <a class="lang" href={c.header.lang_href} hreflang={c.header.lang_label.toLowerCase()} title={c.header.lang_title} aria-label={c.header.lang_title}>{c.header.lang_label}</a>
+      <a class="lang" href={url(c.header.lang_href)} hreflang={c.header.lang_label.toLowerCase()} title={c.header.lang_title} aria-label={c.header.lang_title}>{c.header.lang_label}</a>
       <!-- Modo oscuro en la barra de arriba (solo en PC) -->
       <button class="theme" type="button" aria-label={c.header.theme_dark} data-label-dark={c.header.theme_dark} data-label-light={c.header.theme_light} data-theme-toggle>
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>

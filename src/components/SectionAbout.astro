@@ -1,11 +1,11 @@
 ---
-import { getContent } from "../i18n";
+import { getContent, url } from "../i18n";
 const c = getContent(Astro.url.pathname);
 ---
 <section id="about" aria-labelledby="about-h">
   <h2 class="h2 about-title" id="about-h" data-in="down" set:html={c.about.title_html}></h2>
   <div class="phil-grid">
-    <div class="ph" data-in="right"><img src={"/" + c.about.image} width="800" height="1000" alt={c.about.alt} loading="lazy"></div>
+    <div class="ph" data-in="right"><img src={url(c.about.image)} width="800" height="1000" alt={c.about.alt} loading="lazy"></div>
     <div class="phil-txt" data-in="left">
       <div class="body" set:html={c.about.body_html}></div>
       <p class="sign"><b>{c.about.sign_name}</b>{c.about.sign_role}</p>
