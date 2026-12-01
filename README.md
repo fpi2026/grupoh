@@ -4,10 +4,6 @@ Sitio web de una sola página para **Cabañas Alpinas El Limo**, un emprendimien
  
 El sitio presenta el hospedaje, las experiencias del Parque Geoturístico El Limo, las prácticas de sostenibilidad, la estación de monitoreo de calidad del aire y un formulario de contacto, y está disponible en **español e inglés**.
  
-**Sitio publicado:** https://fpi2026.github.io/grupoh/
- 
-![Captura del sitio](./screenshot.png)
- 
 ## Características
  
 - **Una sola página** con navegación por secciones y diseño adaptable a celular, tableta y escritorio.
@@ -104,13 +100,7 @@ La configuración detecta automáticamente el nombre del repositorio, por lo que
 - Cada cambio se hace en una rama aparte (por ejemplo `mejora-contacto`), se prueba en local con `npm run dev` y se lleva a `main` mediante un **Pull Request**.
 - Antes de empezar a trabajar, se actualiza la copia local con `git pull` para no quedar desfasados.
 ## Equipo
- 
-| Integrante | Usuario de GitHub |
-|---|---|
-| Alvaro Arevalo | [AlvaroRam1](https://github.com/AlvaroRam1) |
-| Gloria Ramirez | [rv20037-s](https://github.com/rv20037-s) |
- 
-<!-- Agregar aquí a los demás integrantes del equipo -->
+
  
 ## Créditos y licencia
  
